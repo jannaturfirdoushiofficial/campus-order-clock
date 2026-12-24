@@ -1,0 +1,3267 @@
+<!doctype html>
+<html lang="en" class="h-full bg-[#F7F8FA] antialiased">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Campus Order Clock — Revenue Intelligence &amp; Rush-Fee Tracker</title>
+  <meta name="description" content="B2B revenue intelligence workspace for campus apparel sales reps tracking production cutoffs, rush fees, pipeline value, pitch scripts, quotes, and follow-up schedules." />
+  <meta property="og:title" content="Campus Order Clock" />
+  <meta property="og:description" content="Track campus event production cutoffs, rush-fee savings, and close apparel orders on time with an interactive call & pitch co-pilot." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'32'%20height%3D'32'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'8'%20fill%3D'%230F172A'%2F%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'9'%20fill%3D'none'%20stroke%3D'%23FFFFFF'%20stroke-width%3D'2.2'%2F%3E%3Cline%20x1%3D'16'%20y1%3D'16'%20x2%3D'20.6'%20y2%3D'13.3'%20stroke%3D'%23FFFFFF'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%2F%3E%3Ccircle%20cx%3D'16'%20cy%3D'7'%20r%3D'2.2'%20fill%3D'%236366F1'%20stroke%3D'%230F172A'%20stroke-width%3D'1.2'%2F%3E%3C%2Fsvg%3E" />
+
+  <!-- Fonts: Plus Jakarta Sans (Display/UI), DM Sans (Body), JetBrains Mono (Tabular Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: '#F7F8FA',
+            surface: '#FFFFFF',
+            subtle: '#F1F4F9',
+            line: '#E4E7EC',
+            lineStrong: '#CFD6E0',
+            ink: '#0F172A',
+            inkMuted: '#475569',
+            inkSubtle: '#64748B',
+            accent: {
+              DEFAULT: '#2563EB',
+              hover: '#1D4ED8',
+              soft: '#EFF6FF',
+              border: '#BFDBFE',
+            },
+          },
+          boxShadow: {
+            panel: '0 1px 2px rgba(15, 23, 42, 0.04)',
+            modal: '0 24px 48px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06)',
+            toast: '0 10px 25px -5px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html, body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background-color: #F7F8FA;
+      color: #0F172A;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .font-mono, .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .transition-ui {
+      transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+                  color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 150ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Minimal cohesive styling for the preserved original objection-handling <article>/<details> block */
+    .orig-objections article {
+      background: #FFFFFF;
+      border: 1px solid #E4E7EC;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 8px 0;
+    }
+    .orig-objections article strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0F172A;
+    }
+    .orig-objections details summary {
+      cursor: pointer;
+      color: #2563EB;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-top: 6px;
+      padding: 2px 0;
+      user-select: none;
+    }
+    .orig-objections details summary:hover {
+      text-decoration: underline;
+    }
+    .orig-objections details p {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #334155;
+      padding-top: 8px;
+      border-top: 1px solid #F1F4F9;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .transition-ui {
+        transition: none !important;
+      }
+    }
+    /* Print-ready 1-page Quote PDF stylesheet */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.5in;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      body > *:not(#quote-modal) {
+        display: none !important;
+      }
+      #quote-modal {
+        position: static !important;
+        display: block !important;
+        inset: auto !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+      }
+      #quote-modal .quote-backdrop,
+      #quote-modal .quote-no-print {
+        display: none !important;
+      }
+      #quote-modal .quote-dialog {
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+      #quote-print-sheet {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-full text-ink bg-canvas flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4 sm:gap-8">
+      <!-- Zone 1: Brand Wordmark -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <svg class="w-8 h-8 shrink-0" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0F172A"></rect>
+          <circle cx="16" cy="16" r="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"></circle>
+          <line x1="16" y1="16" x2="20.6" y2="13.3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></line>
+          <circle cx="16" cy="7" r="2.2" fill="#6366F1" stroke="#0F172A" stroke-width="1.2"></circle>
+        </svg>
+        <button id="brand-home-btn" type="button" class="font-display text-[15px] font-bold tracking-tight text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          Campus Order Clock
+        </button>
+      </div>
+
+      <!-- Zone 2: Primary Views -->
+      <nav aria-label="Primary views" class="flex items-center gap-1 sm:gap-6 h-full">
+        <button type="button" data-nav-view="today" class="nav-tab relative h-full px-2 sm:px-1 flex items-center text-[13.5px] font-medium whitespace-nowrap shrink-0 transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          Today
+        </button>
+        <button type="button" data-nav-view="pipeline" class="nav-tab relative h-full px-2 sm:px-1 flex items-center text-[13.5px] font-medium whitespace-nowrap shrink-0 transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          Pipeline
+        </button>
+        <button type="button" data-nav-view="calendar" class="nav-tab relative h-full px-2 sm:px-1 flex items-center text-[13.5px] font-medium whitespace-nowrap shrink-0 transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          Calendar
+        </button>
+      </nav>
+
+      <!-- Zone 3: Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="open-how-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[13px] font-medium text-inkMuted hover:text-ink hover:bg-subtle rounded-md whitespace-nowrap shrink-0 transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+          <span>How It Works</span>
+        </button>
+        <button id="open-reset-btn" type="button" title="Reset Demo Data" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[13px] font-medium text-inkSubtle hover:text-rose-700 hover:bg-rose-50 rounded-md whitespace-nowrap shrink-0 transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset Demo Data</span>
+        </button>
+        <button id="open-add-lead-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-[13px] font-semibold text-white bg-ink hover:bg-slate-800 rounded-md whitespace-nowrap shrink-0 transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>New Lead</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+
+    <!-- Executive KPI Header -->
+    <section aria-label="Executive Pipeline Metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <button type="button" data-kpi-filter="at-risk-open" class="kpi-card text-left bg-white border border-line hover:border-lineStrong rounded-lg p-4 shadow-panel transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent group">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[12.5px] font-medium text-inkSubtle">Total Pipeline at Risk</span>
+          <i data-lucide="trending-down" class="w-4 h-4 text-inkSubtle group-hover:text-accent transition-ui"></i>
+        </div>
+        <div id="kpi-pipeline-value" class="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-ink tabular-nums leading-none">$0</div>
+        <p id="kpi-pipeline-meta" class="mt-2 text-[12px] text-inkSubtle tabular-nums truncate">0 open leads awaiting order</p>
+      </button>
+
+      <button type="button" data-kpi-filter="critical" class="kpi-card text-left bg-white border border-line hover:border-rose-300 rounded-lg p-4 shadow-panel transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 group">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[12.5px] font-medium text-inkSubtle">Critical Deadlines (&lt;7 Days)</span>
+          <i data-lucide="alarm-clock" class="w-4 h-4 text-rose-600"></i>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-critical-count" class="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-ink tabular-nums leading-none">0</span>
+          <span id="kpi-critical-badge" class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 hidden">Rush zone</span>
+        </div>
+        <p id="kpi-critical-meta" class="mt-2 text-[12px] text-inkSubtle tabular-nums truncate">10-day production turnaround</p>
+      </button>
+
+      <button type="button" data-kpi-filter="Saved" class="kpi-card text-left bg-white border border-line hover:border-emerald-300 rounded-lg p-4 shadow-panel transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 group">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[12.5px] font-medium text-inkSubtle">Orders Saved</span>
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div id="kpi-saved-value" class="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-ink tabular-nums leading-none">$0</div>
+        <p id="kpi-saved-meta" class="mt-2 text-[12px] text-inkSubtle tabular-nums truncate">0 closed orders protected</p>
+      </button>
+
+      <button type="button" data-kpi-filter="Follow-Up Due" class="kpi-card text-left bg-white border border-line hover:border-amber-300 rounded-lg p-4 shadow-panel transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 group">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[12.5px] font-medium text-inkSubtle">Follow-Ups Due Today</span>
+          <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-600"></i>
+        </div>
+        <div id="kpi-followups-count" class="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-ink tabular-nums leading-none">0</div>
+        <p id="kpi-followups-meta" class="mt-2 text-[12px] text-inkSubtle tabular-nums truncate">Click to review call queue</p>
+      </button>
+    </section>
+
+    <!-- Instant Search, Stage Filter Pills & Pipeline Value Progress Bar -->
+    <section aria-label="Search, Filter and Stage Distribution" class="bg-white border border-line rounded-lg shadow-panel p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <!-- Search + Stage Filter Pills -->
+        <div class="flex flex-col md:flex-row md:items-center gap-2.5 flex-1 min-w-0">
+          <div class="relative w-full md:w-64 shrink-0">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-inkSubtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="search-input" type="search" placeholder="Search school or organization..." aria-label="Search school or organization"
+              class="w-full h-10 sm:h-9 pl-8 pr-8 text-[13px] bg-slate-50/70 border border-line rounded-md text-ink placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 transition-ui" />
+            <kbd class="hidden sm:inline-block absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10px] text-inkSubtle bg-white border border-line rounded px-1 py-0.5 pointer-events-none">/</kbd>
+          </div>
+
+          <div id="stage-filter-bar" role="group" aria-label="Filter by stage" class="flex flex-wrap items-center gap-1.5 min-w-0">
+            <!-- Populated by JS: All, At Risk, Follow-Up Due, Contacted, Quote Sent, Saved -->
+          </div>
+
+          <button id="clear-special-filter-btn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 h-8 text-[12px] font-medium text-accent bg-accent-soft border border-accent-border rounded-md whitespace-nowrap shrink-0 hover:bg-blue-100 transition-ui">
+            <span id="clear-special-filter-label">Filtered</span>
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+        </div>
+
+        <!-- Sort, Unit Price, Export CSV -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 h-9 px-2.5 bg-white border border-line rounded-md">
+            <label for="sort-select" class="text-[12px] font-medium text-inkSubtle whitespace-nowrap">Sort</label>
+            <select id="sort-select" class="text-[12.5px] font-medium text-ink bg-transparent focus:outline-none cursor-pointer pr-1">
+              <option value="urgency">Cutoff Urgency</option>
+              <option value="value">Highest Value</option>
+              <option value="event">Event Date</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 h-9 px-2.5 bg-white border border-line rounded-md" title="Standard price per unit before cutoff (Rush = +20%)">
+            <label for="unit-price-input" class="text-[12px] font-medium text-inkSubtle whitespace-nowrap">Std $/unit</label>
+            <input id="unit-price-input" type="number" min="1" max="500" step="0.5" value="18.50"
+              class="w-16 text-[12.5px] font-mono font-semibold text-ink bg-transparent text-right focus:outline-none tabular-nums" />
+          </div>
+
+          <button id="export-csv-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-3 text-[12.5px] font-medium text-ink bg-white hover:bg-subtle border border-line rounded-md whitespace-nowrap shrink-0 transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-inkSubtle"></i>
+            <span>Export CSV</span>
+          </button>
+
+          <button id="toolbar-new-lead-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-3 text-[12.5px] font-semibold text-white bg-accent hover:bg-accent-hover rounded-md whitespace-nowrap shrink-0 transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>New Lead</span>
+          </button>
+
+          <button id="mobile-how-btn" type="button" class="sm:hidden inline-flex items-center gap-1 h-9 px-2.5 text-[12.5px] font-medium text-inkMuted bg-white border border-line rounded-md">
+            <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+            <span>Guide</span>
+          </button>
+          <button id="mobile-reset-btn" type="button" class="md:hidden inline-flex items-center gap-1 h-9 px-2.5 text-[12.5px] font-medium text-rose-700 bg-white border border-line rounded-md" title="Reset Demo Data">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Multi-Colored Horizontal Stage Dollar Progress Bar -->
+      <div class="pt-2.5 border-t border-line/80 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[12px]">
+          <span class="font-medium text-inkMuted">Pipeline Dollar Distribution by Stage</span>
+          <span id="stage-bar-total" class="font-mono font-semibold text-ink tabular-nums">$0 total</span>
+        </div>
+        <div id="stage-progress-bar" class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex gap-px" role="img" aria-label="Pipeline dollar value distribution across stages">
+          <!-- Populated by JS -->
+        </div>
+        <div id="stage-progress-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-inkSubtle">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Content Area -->
+    <div id="view-today" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Column: Ranked Event Queue -->
+      <section aria-label="Campus Event Queue" class="lg:col-span-7 flex flex-col gap-3 min-w-0">
+        <div class="bg-white border border-line rounded-lg shadow-panel overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-line flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+            <div class="flex items-center gap-2 text-[12.5px]">
+              <span class="font-semibold text-ink">Production Cutoff Queue</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span id="queue-count-label" class="text-inkSubtle tabular-nums">0 events</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11.5px] text-inkSubtle">
+              <span class="hidden sm:inline">Turnaround: 10d · Rush: +20%</span>
+              <span class="hidden md:inline-flex items-center gap-1" title="Press J for next lead, K for previous lead">
+                <kbd class="font-mono text-[10px] px-1.5 py-0.5 bg-white border border-line rounded text-inkMuted">J</kbd>
+                <kbd class="font-mono text-[10px] px-1.5 py-0.5 bg-white border border-line rounded text-inkMuted">K</kbd>
+                <span>navigate</span>
+              </span>
+            </div>
+          </div>
+
+          <div id="lead-list" class="divide-y divide-line" role="listbox" aria-label="Campus leads">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column (and stacked below queue on mobile): Call & Pitch Co-Pilot -->
+      <aside id="copilot-panel" aria-label="Call and Pitch Co-Pilot" class="lg:col-span-5 lg:sticky lg:top-[76px] min-w-0 scroll-mt-16">
+        <div id="copilot-desktop-mount" class="bg-white border border-line rounded-lg shadow-panel overflow-hidden flex flex-col lg:max-h-[calc(100vh-96px)]">
+          <!-- Populated by JS -->
+        </div>
+      </aside>
+    </div>
+
+    <!-- Pipeline Board View -->
+    <section id="view-pipeline" class="hidden" aria-label="Pipeline Board">
+      <div id="pipeline-board" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Calendar Timeline View -->
+    <section id="view-calendar" class="hidden" aria-label="Deadlines Calendar">
+      <div class="bg-white border border-line rounded-lg shadow-panel overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-[15px] font-semibold text-ink">Production Cutoffs &amp; Event Schedule</h2>
+            <p class="text-[12.5px] text-inkSubtle">Export any milestone directly as a standard .ics calendar invite with a 30-minute reminder.</p>
+          </div>
+          <div class="flex items-center gap-3 text-[12px] text-inkSubtle">
+            <span>Follow-up</span>
+            <span aria-hidden="true">·</span>
+            <span>Production cutoff (-10d)</span>
+            <span aria-hidden="true">·</span>
+            <span>Event day</span>
+          </div>
+        </div>
+        <div id="calendar-list" class="divide-y divide-line">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-line bg-white">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12px] text-inkSubtle">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span class="font-medium text-inkMuted">Campus Order Clock</span>
+        <span aria-hidden="true">·</span>
+        <span>Independent B2B Sales &amp; CRM Project by Jannatur Firdoushi</span>
+        <span aria-hidden="true">·</span>
+        <span>Data stored locally in your browser</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>Prices, quantities &amp; rush fees are estimates</span>
+        <span aria-hidden="true">·</span>
+        <span id="rep-footer-label" class="font-medium text-inkMuted">Rep: Jannatur</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Co-Pilot Slide-Over Sheet -->
+  <div id="mobile-copilot-modal" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Lead Call and Pitch Co-Pilot">
+    <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]" data-close-modal="mobile-copilot-modal"></div>
+    <div class="absolute inset-x-0 bottom-0 top-8 bg-white rounded-t-xl shadow-modal flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-line flex items-center justify-between bg-slate-50 shrink-0">
+        <span class="font-display text-[13.5px] font-semibold text-ink">Call &amp; Pitch Co-Pilot</span>
+        <button type="button" data-close-modal="mobile-copilot-modal" class="p-2 rounded-md text-inkSubtle hover:text-ink hover:bg-subtle transition-ui" aria-label="Close workspace">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="copilot-mobile-mount" class="flex-1 overflow-y-auto custom-scroll">
+        <!-- Co-pilot moves here when opened on mobile -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Formal 1-Page Print-Ready Quote PDF Modal -->
+  <div id="quote-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
+    <div class="quote-backdrop absolute inset-0 bg-slate-900/50 backdrop-blur-[1px]" data-close-modal="quote-modal"></div>
+    <div class="quote-dialog relative w-full max-w-2xl bg-white rounded-xl shadow-modal border border-line overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Non-printable Modal Header -->
+      <div class="quote-no-print px-6 py-3.5 border-b border-line flex items-center justify-between gap-2 bg-slate-50/80 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="file-text" class="w-4 h-4 text-accent shrink-0"></i>
+          <h2 id="quote-modal-title" class="font-display text-[15px] font-bold text-ink truncate">Print-Ready Formal Quote</h2>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="print-quote-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12.5px] font-semibold text-white bg-ink hover:bg-slate-800 rounded-md transition-ui">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print / Save PDF</span>
+          </button>
+          <button type="button" data-close-modal="quote-modal" class="p-1.5 rounded-md text-inkSubtle hover:text-ink hover:bg-subtle transition-ui" aria-label="Close quote preview">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable 1-Page Quote Document -->
+      <div id="quote-print-sheet" class="p-6 sm:p-10 overflow-y-auto custom-scroll bg-white text-ink">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works Modal -->
+  <div id="how-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="how-modal-title">
+    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px]" data-close-modal="how-modal"></div>
+    <div class="relative w-full max-w-2xl bg-white rounded-xl shadow-modal border border-line overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="how-modal-title" class="font-display text-[17px] font-bold text-ink">How a sales rep uses Campus Order Clock</h2>
+          <p class="text-[12.5px] text-inkSubtle mt-0.5">A zero-backend playbook to save campus apparel orders before rush fees apply.</p>
+        </div>
+        <button type="button" data-close-modal="how-modal" class="p-1.5 rounded-md text-inkSubtle hover:text-ink hover:bg-subtle transition-ui" aria-label="Close guide">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto custom-scroll space-y-6 text-[13.5px] text-inkMuted leading-relaxed">
+        <ol class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-md bg-subtle border border-line text-ink font-mono text-[12px] font-semibold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div><strong class="text-ink font-semibold">Open Today and triage by cutoff.</strong> Filter by stage pills or search any school or organization. The stacked bar shows total dollar value sitting in each stage.</div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-md bg-subtle border border-line text-ink font-mono text-[12px] font-semibold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div><strong class="text-ink font-semibold">Complete the 3-step Pre-Call Checklist.</strong> Verify the event date, confirm the decision maker, and check sponsor tier before dialing.</div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-md bg-subtle border border-line text-ink font-mono text-[12px] font-semibold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div><strong class="text-ink font-semibold">Pitch using Standard vs. Rush (+20%) savings.</strong> Use Copy, Email, WhatsApp Pitch, LinkedIn President search, Copy Treasurer Note, or Generate Quote PDF right from the workspace.</div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-md bg-subtle border border-line text-ink font-mono text-[12px] font-semibold flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <div><strong class="text-ink font-semibold">Practice objections aloud.</strong> Open any item in <em>Say your answer aloud, then compare</em> to rehearse replies before or during the call.</div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-md bg-subtle border border-line text-ink font-mono text-[12px] font-semibold flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <div><strong class="text-ink font-semibold">Log follow-ups and advance stage.</strong> Save a follow-up date, export a <code class="font-mono text-[12px] bg-subtle px-1 py-0.5 rounded border border-line">.ics</code> invite, and record call notes. Stage updates and saved notes log automatically into the Activity Timeline.</div>
+          </li>
+        </ol>
+
+        <div class="border border-line rounded-lg p-4 bg-slate-50/70 space-y-2">
+          <h3 class="font-display text-[13px] font-semibold text-ink">Pricing &amp; Rush-Fee Formula</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[12.5px]">
+            <div>
+              <span class="font-medium text-ink">Production Cutoff:</span>
+              <p class="font-mono text-[12px] text-inkSubtle mt-0.5">Event Date − 10 days (at 5:00 PM)</p>
+            </div>
+            <div>
+              <span class="font-medium text-ink">Post-Cutoff Rush Rate:</span>
+              <p class="font-mono text-[12px] text-inkSubtle mt-0.5">Standard ($18.50 default) × 1.20 (+20%)</p>
+            </div>
+          </div>
+          <p class="text-[12px] text-inkSubtle pt-1">All 10 public 2027 campus events preserve their original gathered dates and source links. Three winter-window events use dynamic dates relative to today so &lt;7-day critical deadlines and rush pricing stay live in demo mode.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-inkSubtle">
+          <span class="font-medium text-inkMuted">Shortcuts:</span>
+          <span><kbd class="font-mono px-1.5 py-0.5 bg-subtle border border-line rounded text-ink">J</kbd> / <kbd class="font-mono px-1.5 py-0.5 bg-subtle border border-line rounded text-ink">↓</kbd> Next lead</span>
+          <span><kbd class="font-mono px-1.5 py-0.5 bg-subtle border border-line rounded text-ink">K</kbd> / <kbd class="font-mono px-1.5 py-0.5 bg-subtle border border-line rounded text-ink">↑</kbd> Previous lead</span>
+          <span><kbd class="font-mono px-1.5 py-0.5 bg-subtle border border-line rounded text-ink">C</kbd> Copy active script</span>
+          <span><kbd class="font-mono px-1.5 py-0.5 bg-subtle border border-line rounded text-ink">N</kbd> New lead</span>
+          <span><kbd class="font-mono px-1.5 py-0.5 bg-subtle border border-line rounded text-ink">/</kbd> Search</span>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 border-t border-line bg-slate-50/70 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+          <label for="rep-name-modal-input" class="text-[12.5px] font-medium text-inkMuted">Your rep name:</label>
+          <input id="rep-name-modal-input" type="text" maxlength="40" placeholder="Jannatur"
+            class="h-8 px-2.5 text-[13px] bg-white border border-line rounded-md text-ink focus:outline-none focus:border-accent w-36" />
+        </div>
+        <button type="button" data-close-modal="how-modal" class="px-4 py-1.5 text-[13px] font-semibold text-white bg-ink hover:bg-slate-800 rounded-md transition-ui">
+          Back to Today
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Lead Modal -->
+  <div id="add-lead-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="add-lead-title">
+    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px]" data-close-modal="add-lead-modal"></div>
+    <form id="add-lead-form" class="relative w-full max-w-lg bg-white rounded-xl shadow-modal border border-line overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="add-lead-title" class="font-display text-[16px] font-bold text-ink">Add custom campus event</h2>
+          <p class="text-[12.5px] text-inkSubtle mt-0.5">Production cutoff (-10 days) and +20% rush fee calculate automatically.</p>
+        </div>
+        <button type="button" data-close-modal="add-lead-modal" class="p-1.5 rounded-md text-inkSubtle hover:text-ink hover:bg-subtle transition-ui" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto custom-scroll space-y-4 text-[13px]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="f-name" class="block text-[12px] font-semibold text-inkMuted mb-1">Event / Group Name <span class="text-rose-600">*</span></label>
+            <input id="f-name" name="name" type="text" required placeholder="e.g. Spring Relay for Life"
+              class="w-full h-10 sm:h-9 px-3 bg-white border border-line rounded-md text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+          </div>
+          <div>
+            <label for="f-university" class="block text-[12px] font-semibold text-inkMuted mb-1">University <span class="text-rose-600">*</span></label>
+            <input id="f-university" name="university" type="text" required placeholder="e.g. Michigan State"
+              class="w-full h-10 sm:h-9 px-3 bg-white border border-line rounded-md text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label for="f-date" class="block text-[12px] font-semibold text-inkMuted mb-1">Event Date <span class="text-rose-600">*</span></label>
+            <input id="f-date" name="eventDate" type="date" required
+              class="w-full h-10 sm:h-9 px-2.5 bg-white border border-line rounded-md text-ink font-mono text-[12.5px] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+          </div>
+          <div>
+            <label for="f-qty" class="block text-[12px] font-semibold text-inkMuted mb-1">Est. Order Size (units) <span class="text-rose-600">*</span></label>
+            <input id="f-qty" name="qty" type="number" min="10" max="50000" required placeholder="150"
+              class="w-full h-10 sm:h-9 px-3 bg-white border border-line rounded-md text-ink font-mono text-[12.5px] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+          </div>
+          <div>
+            <label for="f-confidence" class="block text-[12px] font-semibold text-inkMuted mb-1">Data Confidence</label>
+            <select id="f-confidence" name="confidence"
+              class="w-full h-10 sm:h-9 px-2.5 bg-white border border-line rounded-md text-ink text-[12.5px] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15">
+              <option value="Verified Calendar">Verified Calendar</option>
+              <option value="Estimated" selected>Estimated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="f-stage" class="block text-[12px] font-semibold text-inkMuted mb-1">Stage</label>
+            <select id="f-stage" name="stage"
+              class="w-full h-10 sm:h-9 px-2.5 bg-white border border-line rounded-md text-ink text-[12.5px] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15">
+              <option value="At Risk" selected>At Risk</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Quote Sent">Quote Sent</option>
+              <option value="Saved">Saved</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-angle" class="block text-[12px] font-semibold text-inkMuted mb-1">Apparel Angle</label>
+            <input id="f-angle" name="angle" type="text" placeholder="e.g. volunteer & crew tees"
+              class="w-full h-10 sm:h-9 px-3 bg-white border border-line rounded-md text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+          </div>
+        </div>
+
+        <div class="border-t border-line pt-3.5 space-y-3">
+          <div class="text-[12px] font-semibold text-ink">Decision-Maker Contact Info (optional)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="f-contact-name" class="block text-[11.5px] font-medium text-inkMuted mb-1">Contact Name</label>
+              <input id="f-contact-name" name="contactName" type="text" placeholder="e.g. Maya Patel"
+                class="w-full h-10 sm:h-9 px-3 bg-white border border-line rounded-md text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+            </div>
+            <div>
+              <label for="f-contact-role" class="block text-[11.5px] font-medium text-inkMuted mb-1">Title / Role</label>
+              <input id="f-contact-role" name="contactRole" type="text" placeholder="e.g. Apparel Chair / Treasurer"
+                class="w-full h-10 sm:h-9 px-3 bg-white border border-line rounded-md text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+            </div>
+            <div>
+              <label for="f-email" class="block text-[11.5px] font-medium text-inkMuted mb-1">Email</label>
+              <input id="f-email" name="email" type="email" placeholder="treasurer@campusorg.edu"
+                class="w-full h-10 sm:h-9 px-3 bg-white border border-line rounded-md text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+            </div>
+            <div>
+              <label for="f-phone" class="block text-[11.5px] font-medium text-inkMuted mb-1">Phone Number</label>
+              <input id="f-phone" name="phone" type="tel" placeholder="+1 (555) 234-5678"
+                class="w-full h-10 sm:h-9 px-3 bg-white border border-line rounded-md text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="f-source" class="block text-[12px] font-semibold text-inkMuted mb-1">Source URL (optional)</label>
+          <input id="f-source" name="sourceUrl" type="url" placeholder="https://campus.edu/events/..."
+            class="w-full h-10 sm:h-9 px-3 bg-white border border-line rounded-md text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+        </div>
+
+        <div>
+          <label for="f-fact" class="block text-[12px] font-semibold text-inkMuted mb-1">Research Brief / Notes</label>
+          <textarea id="f-fact" name="fact" rows="2" placeholder="Attendance size, past vendor clues, treasurer approval timeline..."
+            class="w-full p-2.5 bg-white border border-line rounded-md text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 resize-none"></textarea>
+        </div>
+
+        <div id="f-preview" class="rounded-md bg-slate-50 border border-line px-3.5 py-2.5 text-[12px] text-inkSubtle flex flex-wrap items-center justify-between gap-2">
+          <span>Select an event date &amp; quantity to preview cutoff and deal value.</span>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-line bg-slate-50/70 flex items-center justify-end gap-2 shrink-0">
+        <button type="button" data-close-modal="add-lead-modal" class="px-3.5 py-2 sm:py-1.5 text-[13px] font-medium text-inkMuted hover:text-ink hover:bg-subtle border border-line rounded-md bg-white transition-ui">
+          Cancel
+        </button>
+        <button type="submit" class="px-4 py-2 sm:py-1.5 text-[13px] font-semibold text-white bg-ink hover:bg-slate-800 rounded-md transition-ui">
+          Add Lead to Queue
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Reset Demo Data Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px]" data-close-modal="reset-modal"></div>
+    <div class="relative w-full max-w-md bg-white rounded-xl shadow-modal border border-line overflow-hidden">
+      <div class="p-6">
+        <div class="w-9 h-9 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mb-3.5">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </div>
+        <h2 id="reset-modal-title" class="font-display text-[16px] font-bold text-ink">Reset demo data?</h2>
+        <p class="text-[13.5px] text-inkMuted mt-1.5 leading-relaxed">
+          This clears all saved stage changes, checklists, activity logs, call notes, follow-up dates, custom leads, and price adjustments stored in your browser and restores the default campus pipeline ($18.50/unit standard price).
+        </p>
+      </div>
+      <div class="px-6 py-3.5 border-t border-line bg-slate-50/70 flex items-center justify-end gap-2">
+        <button type="button" data-close-modal="reset-modal" class="px-3.5 py-1.5 text-[13px] font-medium text-inkMuted hover:text-ink bg-white border border-line rounded-md transition-ui">
+          Cancel
+        </button>
+        <button id="confirm-reset-btn" type="button" class="px-4 py-1.5 text-[13px] font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-md transition-ui">
+          Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] pointer-events-none opacity-0 translate-y-2 transition-ui">
+    <div class="flex items-center gap-2 px-3.5 py-2.5 bg-ink text-white text-[13px] font-medium rounded-lg shadow-toast">
+      <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0" id="toast-icon"></i>
+      <span id="toast-msg">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+       * Constants & Pricing Configuration
+       * ------------------------------------------------------------------ */
+      const STORAGE_KEY = 'campus_order_clock_v3';
+      const DEFAULT_UNIT_PRICE = 18.50; // Standard price per unit before 10-day cutoff
+      const RUSH_MULTIPLIER = 1.20;     // Post-cutoff rush price (+20%)
+      const TURNAROUND_DAYS = 10;       // 10-day production turnaround
+      const CUTOFF_HOUR = 17;           // 5:00 PM local cutoff time
+      const DAY_MS = 86400000;
+      const HOUR_MS = 3600000;
+
+      const STAGES = ['At Risk', 'Contacted', 'Quote Sent', 'Saved'];
+      const FILTER_PILLS = ['All', 'At Risk', 'Follow-Up Due', 'Contacted', 'Quote Sent', 'Saved'];
+
+      const STAGE_STYLES = {
+        'At Risk':    { text: 'text-rose-700',    bg: 'bg-rose-50',    border: 'border-rose-200',    bar: 'bg-rose-500',    dot: '#F43F5E' },
+        'Contacted':  { text: 'text-blue-700',    bg: 'bg-blue-50',    border: 'border-blue-200',    bar: 'bg-blue-600',    dot: '#2563EB' },
+        'Quote Sent': { text: 'text-amber-800',   bg: 'bg-amber-50',   border: 'border-amber-200',   bar: 'bg-amber-500',   dot: '#F59E0B' },
+        'Saved':      { text: 'text-emerald-700', bg: 'bg-emerald-50', border: 'border-emerald-200', bar: 'bg-emerald-600', dot: '#059669' },
+      };
+
+      const CHECKLIST_ITEMS = [
+        { key: 'verifiedDate',   label: 'Verified Event Date' },
+        { key: 'decisionMaker',  label: 'Confirmed Decision Maker' },
+        { key: 'sponsorTier',    label: 'Checked Sponsor Tier' },
+      ];
+
+      const CHANNEL_TABS = [
+        { id: 'email',    label: 'Email Pitch',      icon: 'mail' },
+        { id: 'call',     label: '30-Sec Cold Call', icon: 'phone' },
+        { id: 'whatsapp', label: 'WhatsApp / SMS',   icon: 'message-square' },
+      ];
+
+      const TONES = [
+        { id: 'urgent',       label: 'Urgent Deadline' },
+        { id: 'consultative', label: 'Consultative' },
+        { id: 'sponsorship',  label: 'Sponsorship Angle' },
+      ];
+
+      /* ------------------------------------------------------------------
+       * STRICTLY PRESERVED ORIGINAL OBJECTION-HANDLING SCRIPTS (UNCHANGED)
+       * Copied verbatim from original uploaded index.html
+       * ------------------------------------------------------------------ */
+      const O=[
+      ['We already have a supplier.','Totally fair. Good partners are hard to find, so I’m glad you’re taken care of. What’s the one thing they do so well that you’d never want to lose? And if you could wave a magic wand and improve one thing, what would it be?'],
+      ['Your price is too high.','I appreciate you being upfront. It’s a real cost, and it should be worth it. I’d just look beyond the price tag: late shirts, poor prints or reorders can cost you time and money too. Is it the upfront amount that’s making you hesitate, or are you not sure it’s worth it?'],
+      ['We don’t have the budget.','Fair enough. Budget is real, and I’m not here to force a stretch. Stepping back from the numbers, do you still want shirts for this event? What matters most to you about them? We could start with a smaller order and add more later, if that works for you.'],
+      ['Will it arrive on time?','If I said yes just to get the order, you’d be right not to trust me. Let me check the date for your quantity and design. I’ll tell you the expected arrival, and what options we have if there’s a delay.'],
+      ['I’ll think about it.','Totally fair, you shouldn’t rush. When people want to think it over, it’s usually the timing, the price, or whether it’ll work for them. Which one is on your mind? (Listen.) I get that. It’s like a small leak in a roof: easy to leave until later, but harder to fix in a rush. With your event coming, waiting could mean fewer choices or extra rush fees. Can we check in on Thursday?']];
+
+      /* ------------------------------------------------------------------
+       * Date & Formatting Helpers
+       * ------------------------------------------------------------------ */
+      function toYMD(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function ensureYMD(value) {
+        if (!value) return '';
+        const str = String(value).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+        const parsed = new Date(str);
+        if (Number.isNaN(parsed.getTime())) return '';
+        return toYMD(parsed);
+      }
+
+      function addDaysYMD(daysOffset) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() + daysOffset);
+        return toYMD(d);
+      }
+
+      function parseLocalDate(ymd) {
+        const [y, m, d] = String(ymd).split('-').map(Number);
+        return new Date(y, (m || 1) - 1, d || 1, 0, 0, 0, 0);
+      }
+
+      function getCutoffTimestamp(eventDateYMD) {
+        const d = parseLocalDate(eventDateYMD);
+        d.setDate(d.getDate() - TURNAROUND_DAYS);
+        d.setHours(CUTOFF_HOUR, 0, 0, 0);
+        return d.getTime();
+      }
+
+      function formatShortDate(ymdOrDate) {
+        const d = typeof ymdOrDate === 'string' ? parseLocalDate(ymdOrDate) : new Date(ymdOrDate);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      }
+
+      function formatFullDate(ymdOrDate) {
+        const d = typeof ymdOrDate === 'string' ? parseLocalDate(ymdOrDate) : new Date(ymdOrDate);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function formatTimestamp(ts) {
+        const d = new Date(ts);
+        return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      }
+
+      function formatUSD(amount) {
+        return '$' + Math.round(amount).toLocaleString('en-US');
+      }
+
+      function formatUSDExact(amount) {
+        return '$' + Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function isSafeUrl(url) {
+        if (!url) return false;
+        try {
+          const parsed = new URL(url);
+          return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+        } catch {
+          return false;
+        }
+      }
+
+      /* ------------------------------------------------------------------
+       * Curated Campus Pipeline (all 10 original leads + 3 dynamic winter leads)
+       * ------------------------------------------------------------------ */
+      function buildSeedLeads() {
+        const donorDrive = 'https://events.dancemarathon.com/index.cfm?fuseaction=donorDrive.eventList';
+        return [
+          {
+            id: 'demo-winter-kickoff',
+            name: 'Winter Involvement Fair',
+            university: 'University of Michigan',
+            eventDate: addDaysYMD(8),
+            qty: 140,
+            confidence: 'Estimated',
+            fact: 'Student org kickoff week typically requires rapid crew shirt replenishment. Sample winter-window lead (reconfirm campus schedule).',
+            angle: 'volunteer check-in hoodies and crew tees',
+            sourceUrl: '',
+            email: 'involvement-leads@umich-org.example',
+            isCustom: false,
+            isSampleWindow: true,
+          },
+          {
+            id: 'demo-mlk-service',
+            name: 'MLK Day of Service',
+            university: 'University of Texas at Austin',
+            eventDate: addDaysYMD(12),
+            qty: 220,
+            confidence: 'Estimated',
+            fact: 'Multi-site student service day needing color-coded site leader shirts. Sample winter-window lead (reconfirm campus schedule).',
+            angle: 'site-leader and volunteer shift shirts',
+            sourceUrl: '',
+            email: 'service-day@utexas-org.example',
+            isCustom: false,
+            isSampleWindow: true,
+          },
+          {
+            id: 'demo-spring-bidday',
+            name: 'Spring Rush Bid-Day Apparel',
+            university: 'University of Alabama',
+            eventDate: addDaysYMD(15),
+            qty: 180,
+            confidence: 'Estimated',
+            fact: 'High-volume chapter welcome drop with strict morning delivery window. Sample winter-window lead (reconfirm campus schedule).',
+            angle: 'matching bid-day tees and zip crews',
+            sourceUrl: '',
+            email: 'apparel-chair@ua-chapter.example',
+            isCustom: false,
+            isSampleWindow: true,
+          },
+          {
+            id: 'seed-iowa',
+            name: 'Dance Marathon',
+            university: 'University of Iowa',
+            eventDate: '2027-02-05',
+            qty: 150,
+            confidence: 'Verified Calendar',
+            fact: '1,400+ in the press kit. The dancer fee covers a shirt.',
+            angle: 'dancer and morale captain shirts',
+            sourceUrl: 'https://dancemarathon.uiowa.edu/',
+            email: '',
+            isCustom: false,
+          },
+          {
+            id: 'seed-buckeyethon',
+            name: 'BuckeyeThon',
+            university: 'Ohio State',
+            eventDate: '2027-02-06',
+            qty: 200,
+            confidence: 'Estimated',
+            fact: '12-hour marathon with colour teams. Merch use reported, not checked.',
+            angle: 'colour-team shirts',
+            sourceUrl: 'https://buckeyethon.osu.edu/getinvolved',
+            email: '',
+            isCustom: false,
+          },
+          {
+            id: 'seed-thon',
+            name: 'THON',
+            university: 'Penn State',
+            eventDate: '2027-02-19',
+            qty: 300,
+            confidence: 'Verified Calendar',
+            fact: '16,500+ student volunteers. Runs its own online store.',
+            angle: 'committee and dancer apparel beyond your store',
+            sourceUrl: 'https://www.psu.edu/news/campus-life/story/thon-weekend-2027-be-held-feb-19-21',
+            email: '',
+            isCustom: false,
+          },
+          {
+            id: 'seed-huskython',
+            name: 'HuskyTHON',
+            university: 'UConn',
+            eventDate: '2027-02-27',
+            qty: 200,
+            confidence: 'Verified Calendar',
+            fact: '4,860 took part in 2026.',
+            angle: 'milestone reward hoodies or shirts',
+            sourceUrl: 'https://huskython.org/',
+            email: '',
+            isCustom: false,
+          },
+          {
+            id: 'seed-rebelthon',
+            name: 'RebelTHON',
+            university: 'University of Mississippi',
+            eventDate: '2027-02-27',
+            qty: 60,
+            confidence: 'Verified Calendar',
+            fact: 'Merch history not found.',
+            angle: 'event shirts',
+            sourceUrl: 'https://www.rebelthon.com/upcoming-events/2027/2/27/2027-dance-marathon',
+            email: '',
+            isCustom: false,
+          },
+          {
+            id: 'seed-uga',
+            name: 'UGA Miracle',
+            university: 'University of Georgia',
+            eventDate: '2027-03-20',
+            qty: 80,
+            confidence: 'Estimated',
+            fact: 'Merch use reported, not checked.',
+            angle: 'leadership team apparel',
+            sourceUrl: donorDrive,
+            email: '',
+            isCustom: false,
+          },
+          {
+            id: 'seed-uf',
+            name: 'Dance Marathon at UF',
+            university: 'University of Florida',
+            eventDate: '2027-03-27',
+            qty: 150,
+            confidence: 'Estimated',
+            fact: 'Late March or early April: exact date not announced. 27 March is a planning date. Sells its own shirts.',
+            angle: 'main event shirts',
+            sourceUrl: 'https://www.mainstreetdailynews.com/news/dance-marathon-raises-316000-uf-health-shands-childrens-hospital',
+            email: '',
+            isCustom: false,
+          },
+          {
+            id: 'seed-cmu',
+            name: 'Spring Carnival',
+            university: 'Carnegie Mellon',
+            eventDate: '2027-04-15',
+            qty: 100,
+            confidence: 'Verified Calendar',
+            fact: '2027 theme is Board Games.',
+            angle: 'booth and buggy team shirts',
+            sourceUrl: 'https://the-tartan.org/2026/10/27/mini-carnival-2027/',
+            email: '',
+            isCustom: false,
+          },
+          {
+            id: 'seed-crawfest',
+            name: 'Crawfest',
+            university: 'Tulane',
+            eventDate: '2027-04-17',
+            qty: 100,
+            confidence: 'Verified Calendar',
+            fact: 'Student-run festival recruiting volunteers for short shifts.',
+            angle: 'volunteer shift shirts',
+            sourceUrl: 'https://www.tulanecrawfest.com/faq',
+            email: '',
+            isCustom: false,
+          },
+          {
+            id: 'seed-little500',
+            name: 'Little 500',
+            university: 'Indiana University',
+            eventDate: '2027-04-23',
+            qty: 100,
+            confidence: 'Verified Calendar',
+            fact: '25,000+ fans attend. Campus Ink reported as a supplier, not checked.',
+            angle: 'team pit-crew shirts',
+            sourceUrl: 'https://www.myiu.org/events/little500/index.html',
+            email: '',
+            isCustom: false,
+          },
+        ];
+      }
+
+      function buildDefaultState() {
+        const now = Date.now();
+        const todayYMD = addDaysYMD(0);
+        return {
+          repName: 'Jannatur',
+          unitPrice: DEFAULT_UNIT_PRICE,
+          customLeads: [],
+          meta: {
+            'demo-winter-kickoff': {
+              stage: 'At Risk',
+              followUpDate: todayYMD,
+              contactName: 'Hannah Brooks',
+              contactRole: 'Apparel Chair',
+              phone: '+1 (734) 555-0148',
+              callAttempts: 1,
+              notes: 'Rush window already open. Offer expedited 48h blank lock if artwork is finalized today.',
+              checklist: { verifiedDate: false, decisionMaker: true, sponsorTier: false },
+              activity: [
+                { ts: now - 3600000 * 3, text: 'Stage set to At Risk (rush cutoff passed)' },
+              ],
+            },
+            'demo-mlk-service': {
+              stage: 'Contacted',
+              followUpDate: todayYMD,
+              contactName: 'Devon Morales',
+              contactRole: 'Student Affairs Coordinator',
+              phone: '+1 (512) 555-0192',
+              callAttempts: 2,
+              notes: 'Left voicemail with student affairs coordinator. Follow up with 2-color tee mockups.',
+              checklist: { verifiedDate: true, decisionMaker: false, sponsorTier: false },
+              activity: [
+                { ts: now - 3600000 * 5, text: 'Call logged: Left Voicemail' },
+                { ts: now - 3600000 * 6, text: 'Stage updated: At Risk → Contacted' },
+              ],
+            },
+            'demo-spring-bidday': {
+              stage: 'Quote Sent',
+              followUpDate: addDaysYMD(1),
+              contactName: 'Claire Bennett',
+              contactRole: 'Treasurer',
+              phone: '+1 (205) 555-0164',
+              callAttempts: 3,
+              notes: 'Sent pricing sheet for 180 heavyweight tees. Waiting on executive board sign-off.',
+              checklist: { verifiedDate: true, decisionMaker: true, sponsorTier: false },
+              activity: [
+                { ts: now - 3600000 * 12, text: 'Stage updated: Contacted → Quote Sent' },
+              ],
+            },
+            'seed-iowa': {
+              stage: 'Saved',
+              followUpDate: '',
+              contactName: '',
+              contactRole: '',
+              phone: '',
+              callAttempts: 2,
+              notes: 'Locked production slot early. Check in two weeks post-event for spring reorder.',
+              checklist: { verifiedDate: true, decisionMaker: true, sponsorTier: true },
+              activity: [
+                { ts: now - DAY_MS * 2, text: 'Stage updated: Quote Sent → Saved' },
+              ],
+            },
+          },
+        };
+      }
+
+      /* ------------------------------------------------------------------
+       * Application State & Persistence
+       * ------------------------------------------------------------------ */
+      let state = loadState();
+      let ui = {
+        view: 'today',            // 'today' | 'pipeline' | 'calendar'
+        selectedLeadId: null,
+        search: '',
+        stageFilter: 'All',       // 'All' | 'At Risk' | 'Follow-Up Due' | 'Contacted' | 'Quote Sent' | 'Saved'
+        specialFilter: null,      // null | 'at-risk-open' | 'critical'
+        sort: 'urgency',          // 'urgency' | 'value' | 'event'
+        channel: 'email',         // 'email' | 'call' | 'whatsapp'
+        tone: 'urgent',           // 'urgent' | 'consultative' | 'sponsorship'
+      };
+      let lastSavedNoteSnapshot = {}; // Tracks changes to avoid noisy duplicate log entries
+
+      function loadState() {
+        const fallback = buildDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          const up = Number(parsed.unitPrice);
+          return {
+            repName: typeof parsed.repName === 'string' && parsed.repName.trim() ? parsed.repName.trim() : 'Jannatur',
+            unitPrice: up >= 1 && up <= 500 ? Math.round(up * 100) / 100 : DEFAULT_UNIT_PRICE,
+            customLeads: Array.isArray(parsed.customLeads) ? parsed.customLeads : [],
+            meta: parsed.meta && typeof parsed.meta === 'object' ? parsed.meta : {},
+          };
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Storage full or disabled
+        }
+      }
+
+      function getLeadMeta(id) {
+        if (!state.meta[id]) {
+          state.meta[id] = {
+            stage: 'At Risk', followUpDate: '', notes: '',
+            contactName: '', contactRole: '', email: '', phone: '',
+            callAttempts: 0, checklist: {}, activity: [],
+          };
+        }
+        if (!state.meta[id].checklist) state.meta[id].checklist = {};
+        if (!Array.isArray(state.meta[id].activity)) state.meta[id].activity = [];
+        if (typeof state.meta[id].callAttempts !== 'number') state.meta[id].callAttempts = 0;
+        return state.meta[id];
+      }
+
+      function logActivity(leadId, text) {
+        const m = getLeadMeta(leadId);
+        m.activity.unshift({ ts: Date.now(), text });
+        if (m.activity.length > 20) m.activity.length = 20;
+        saveState();
+      }
+
+      function normalizeWhatsAppPhone(phone) {
+        const digits = String(phone || '').replace(/\D+/g, '');
+        if (!digits) return '';
+        if (digits.length === 10) return '1' + digits;
+        return digits;
+      }
+
+      function getWhatsAppHref(lead) {
+        const waDigits = normalizeWhatsAppPhone(lead.phone);
+        const text = encodeURIComponent(generateShortWhatsAppPitch(lead));
+        return waDigits ? `https://wa.me/${waDigits}?text=${text}` : `https://wa.me/?text=${text}`;
+      }
+
+      function getAllLeads() {
+        const combined = [...buildSeedLeads(), ...state.customLeads];
+        const now = Date.now();
+        return combined.map((lead) => enrichLead(lead, now));
+      }
+
+      function enrichLead(lead, nowMs) {
+        const m = state.meta[lead.id] || {};
+        const stage = STAGES.includes(m.stage) ? m.stage : 'At Risk';
+        const email = m.email !== undefined ? m.email : (lead.email || '');
+        const contactName = m.contactName !== undefined ? m.contactName : (lead.contactName || '');
+        const contactRole = m.contactRole !== undefined ? m.contactRole : (lead.contactRole || '');
+        const phone = m.phone !== undefined ? m.phone : (lead.phone || '');
+        const callAttempts = Math.max(0, Number(m.callAttempts) || 0);
+        const followUpDate = ensureYMD(m.followUpDate || '');
+        const notes = m.notes || '';
+        const checklist = {
+          verifiedDate: Boolean(m.checklist?.verifiedDate),
+          decisionMaker: Boolean(m.checklist?.decisionMaker),
+          sponsorTier: Boolean(m.checklist?.sponsorTier),
+        };
+        const checklistCount = CHECKLIST_ITEMS.filter((it) => checklist[it.key]).length;
+        const activity = Array.isArray(m.activity) ? m.activity : [];
+
+        const cutoffTs = getCutoffTimestamp(lead.eventDate);
+        const eventTs = parseLocalDate(lead.eventDate).getTime();
+        const msLeft = cutoffTs - nowMs;
+        const daysLeftExact = msLeft / DAY_MS;
+        const isPastCutoff = msLeft <= 0;
+        const isSaved = stage === 'Saved';
+        const isCritical = !isSaved && daysLeftExact < 7;
+
+        const stdUnit = state.unitPrice;
+        const rushUnit = Math.round(stdUnit * RUSH_MULTIPLIER * 100) / 100;
+        const value = Math.round(lead.qty * stdUnit * 100) / 100;
+        const rushTotal = Math.round(lead.qty * rushUnit * 100) / 100;
+        const rushSavings = Math.round((rushTotal - value) * 100) / 100;
+
+        const todayYMD = addDaysYMD(0);
+        const isDueToday = !isSaved && Boolean(followUpDate) && followUpDate <= todayYMD;
+
+        return {
+          ...lead,
+          stage,
+          email,
+          contactName,
+          contactRole,
+          phone,
+          callAttempts,
+          followUpDate,
+          notes,
+          checklist,
+          checklistCount,
+          activity,
+          cutoffTs,
+          cutoffYMD: toYMD(new Date(cutoffTs)),
+          eventTs,
+          msLeft,
+          daysLeftExact,
+          isPastCutoff,
+          isCritical,
+          isSaved,
+          stdUnit,
+          rushUnit,
+          value,
+          rushTotal,
+          rushSavings,
+          isDueToday,
+        };
+      }
+
+      /* ------------------------------------------------------------------
+       * Countdown Formatting
+       * ------------------------------------------------------------------ */
+      function formatCountdownParts(msLeft) {
+        const abs = Math.abs(msLeft);
+        const days = Math.floor(abs / DAY_MS);
+        const hours = Math.floor((abs % DAY_MS) / HOUR_MS);
+        const mins = Math.floor((abs % HOUR_MS) / 60000);
+        return { days, hours, mins, overdue: msLeft <= 0 };
+      }
+
+      function formatCountdownCompact(msLeft) {
+        const { days, hours, overdue } = formatCountdownParts(msLeft);
+        if (overdue) return `${days}d ${String(hours).padStart(2, '0')}h past`;
+        return `${days}d ${String(hours).padStart(2, '0')}h left`;
+      }
+
+      function formatCountdownDetailed(msLeft) {
+        const { days, hours, mins, overdue } = formatCountdownParts(msLeft);
+        if (overdue) {
+          return `${days}d ${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m past standard cutoff`;
+        }
+        return `${days}d ${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m until +20% rush applies`;
+      }
+
+      function getCountdownToneClass(lead) {
+        if (lead.isSaved) return 'text-emerald-700';
+        if (lead.isPastCutoff) return 'text-rose-700';
+        if (lead.daysLeftExact < 7) return 'text-amber-700';
+        return 'text-ink';
+      }
+
+      /* ------------------------------------------------------------------
+       * Dynamic Pitch, WhatsApp, LinkedIn & Treasurer Justification Generators
+       * ------------------------------------------------------------------ */
+      function generateScript(lead, channel, tone) {
+        const rep = state.repName || 'Jannatur';
+        const eventShort = formatShortDate(lead.eventDate);
+        const cutoffShort = formatShortDate(lead.cutoffYMD);
+        const valueStr = formatUSDExact(lead.value);
+        const rushStr = formatUSDExact(lead.rushTotal);
+        const saveStr = formatUSDExact(lead.rushSavings);
+        const stdUnitStr = formatUSDExact(lead.stdUnit);
+        const rushUnitStr = formatUSDExact(lead.rushUnit);
+        const countdown = formatCountdownCompact(lead.msLeft);
+        const statusPhrase = lead.isPastCutoff
+          ? `we're already ${countdown.replace(' past', '')} past the standard 10-day production cutoff`
+          : `we have ${countdown} before the 10-day production cutoff on ${cutoffShort}`;
+        const rushHook = lead.isPastCutoff
+          ? `Post-cutoff rush pricing (+20%) brings ${lead.qty} units to ${rushStr} (${rushUnitStr}/unit), though I can check press capacity today to hold down expedite costs.`
+          : `Ordering before ${cutoffShort} locks ${stdUnitStr}/unit (${valueStr}) instead of the +20% rush rate (${rushUnitStr}/unit / ${rushStr}), saving ${saveStr}.`;
+
+        if (channel === 'email') {
+          if (tone === 'urgent') {
+            return {
+              subject: `${lead.name} cutoff (${cutoffShort}) — save ${saveStr} before +20% rush`,
+              body: `Hi ${lead.name} team,
+
+I'm reaching out because ${lead.university}'s ${lead.name} is coming up on ${eventShort}, which means ${statusPhrase}.
+
+${rushHook}
+
+If you're still finalizing ${lead.angle}, we can turn around a clean proof within 24 hours for ${lead.qty} units (${valueStr} standard) and hold a production slot so your club avoids the +20% rush surcharge.
+
+Could we jump on a 5-minute call today or tomorrow to lock sizing and artwork?
+
+Best,
+${rep}`
+            };
+          }
+          if (tone === 'consultative') {
+            return {
+              subject: `Simple plan for ${lead.name} ${lead.angle} (${saveStr} savings window)`,
+              body: `Hi ${lead.name} team,
+
+Hope prep for ${lead.name} on ${eventShort} at ${lead.university} is running smoothly.
+
+I know student exec boards juggle tight budgets and treasurer sign-offs, so I wanted to make ${lead.angle} easy to check off. The safe 10-day production cutoff is ${cutoffShort} (${countdown}).
+
+Confirming before cutoff locks our standard rate of ${stdUnitStr}/unit (${valueStr} total for ${lead.qty} units) instead of ${rushUnitStr}/unit (+20% rush = ${rushStr})—keeping ${saveStr} in your club's budget.
+
+Would a no-obligation proof and treasurer-ready quote help for your next board meeting?
+
+Best,
+${rep}`
+            };
+          }
+          return {
+            subject: `Idea to offset ${lead.name} apparel costs with sponsor logos`,
+            body: `Hi ${lead.name} team,
+
+With ${lead.name} coming up at ${lead.university} on ${eventShort}, have you considered turning your ${lead.angle} into a self-funding line item?
+
+Most campus groups offset 100% of a ${lead.qty}-unit run (${valueStr} at ${stdUnitStr}/unit) by placing 2–3 local sponsor logos on the back or sleeve—at roughly ${formatUSD(Math.ceil(lead.value / 3))} per sponsor slot, the shirts pay for themselves.
+
+Ordering before ${cutoffShort} (${countdown}) also saves ${saveStr} versus the +20% post-cutoff rush total (${rushStr}).
+
+Want a quick mockup showing clean sponsor placement to pitch local businesses this week?
+
+Best,
+${rep}`
+          };
+        }
+
+        if (channel === 'call') {
+          if (tone === 'urgent') {
+            return {
+              subject: '30-Second Cold Call — Urgent Deadline',
+              body: `"Hi, this is ${rep} calling about ${lead.name} at ${lead.university}. Quick one — I'm watching the production clock for ${eventShort}, and ${statusPhrase}. ${rushHook}
+
+Just checking if you already locked ${lead.angle}, or if sending a 24-hour mockup would help protect your delivery date and save that ${saveStr}?"`
+            };
+          }
+          if (tone === 'consultative') {
+            return {
+              subject: '30-Second Cold Call — Consultative / Budget-Safe',
+              body: `"Hey, this is ${rep}. I saw ${lead.university}'s ${lead.name} is set for ${eventShort} and know how crazy treasurer approvals get this time of semester.
+
+We hold a safe 10-day window before ${cutoffShort} so clubs lock ${stdUnitStr}/unit (${valueStr}) and skip the +20% rush fee (${saveStr} savings). Who's the best person on the board to send a treasurer-ready quote to?"`
+            };
+          }
+          return {
+            subject: '30-Second Cold Call — Sponsorship Angle',
+            body: `"Hi, this is ${rep} calling for the ${lead.name} team at ${lead.university}. Have 20 seconds?
+
+For events around ${lead.qty} units on ${eventShort}, groups put 3 small sponsor logos on the back so the ${valueStr} order pays for itself. If I mock one up before the ${cutoffShort} cutoff (saving ${saveStr} off rush), who should I email it to?"`
+          };
+        }
+
+        // whatsapp / sms
+        if (tone === 'urgent') {
+          return {
+            subject: 'WhatsApp / SMS — Urgent Deadline',
+            body: `Hey ${lead.name} team! ${rep} here. Heads-up for ${eventShort}: ${statusPhrase}. Locking ${lead.qty} units before ${cutoffShort} keeps it at ${stdUnitStr}/unit (${valueStr}) vs +20% rush (${rushStr})—saving ${saveStr}. Want a fast proof today for ${lead.angle}?`
+          };
+        }
+        if (tone === 'consultative') {
+          return {
+            subject: 'WhatsApp / SMS — Consultative / Budget-Safe',
+            body: `Hi! ${rep} checking in about ${lead.name} (${eventShort}). No pressure—standard 10-day production closes ${cutoffShort} (${countdown}). Locking before cutoff saves ${saveStr} off rush pricing for ~${lead.qty} units. Happy to send a formal quote for your treasurer!`
+          };
+        }
+        return {
+          subject: 'WhatsApp / SMS — Sponsorship Angle',
+          body: `Hey ${lead.name} team! Quick idea for ${eventShort}: 3 local sponsor spots on ${lead.qty} shirts can cover the full ${valueStr} cost. Want a free mockup before the ${cutoffShort} cutoff (${saveStr} off +20% rush)?`
+        };
+      }
+
+      function generateShortWhatsAppPitch(lead) {
+        const rep = state.repName || 'Jannatur';
+        const eventShort = formatShortDate(lead.eventDate);
+        const cutoffShort = formatShortDate(lead.cutoffYMD);
+        const firstName = lead.contactName ? lead.contactName.trim().split(/\s+/)[0] : '';
+        const greeting = firstName ? `Hi ${firstName}` : `Hi ${lead.name} team`;
+        return `${greeting} (${lead.university})! ${rep} here. Quick heads-up on ${eventShort}: our 10-day production cutoff is ${cutoffShort} (${formatCountdownCompact(lead.msLeft)}). Ordering ${lead.qty} units at ${formatUSDExact(lead.stdUnit)}/unit (${formatUSDExact(lead.value)}) before cutoff avoids the +20% rush fee and saves ${formatUSDExact(lead.rushSavings)}. Want a quick mockup for ${lead.angle}?`;
+      }
+
+      function generateTreasurerNote(lead) {
+        const eventFull = formatFullDate(lead.eventDate);
+        const cutoffFull = formatFullDate(lead.cutoffYMD);
+        const attn = lead.contactName
+          ? ` — Attn: ${lead.contactName}${lead.contactRole ? ` (${lead.contactRole})` : ''}`
+          : '';
+        return [
+          `Budget Approval Summary — ${lead.name} (${lead.university})${attn}`,
+          `Quantity & Standard Rate: ${lead.qty} units at ${formatUSDExact(lead.stdUnit)}/unit = ${formatUSDExact(lead.value)} total (vs. ${formatUSDExact(lead.rushUnit)}/unit post-cutoff rush rate).`,
+          `Rush-Fee Savings: Submitting PO/artwork approval by ${cutoffFull} saves ${formatUSDExact(lead.rushSavings)} (avoids +20% rush surcharge of ${formatUSDExact(lead.rushTotal)}).`,
+          `Delivery Guarantee: Standard 10-day production schedule guarantees on-time campus delivery prior to ${eventFull}; written ship-date confirmation included with invoice.`
+        ].join('\n');
+      }
+
+      function getLinkedInPresidentUrl(lead) {
+        const query = `${lead.name} ${lead.university} President`;
+        return `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(query)}`;
+      }
+
+      /* ------------------------------------------------------------------
+       * Filtering & Sorting
+       * ------------------------------------------------------------------ */
+      function getFilteredLeads(allLeads) {
+        const q = ui.search.trim().toLowerCase();
+        const list = allLeads.filter((l) => {
+          if (q) {
+            const hay = `${l.name} ${l.university} ${l.angle} ${l.fact} ${l.notes}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          if (ui.specialFilter === 'at-risk-open') {
+            if (l.isSaved) return false;
+          } else if (ui.specialFilter === 'critical') {
+            if (!l.isCritical) return false;
+          } else if (ui.stageFilter === 'Follow-Up Due') {
+            if (!l.isDueToday) return false;
+          } else if (ui.stageFilter !== 'All') {
+            if (l.stage !== ui.stageFilter) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (ui.sort === 'value') return b.value - a.value || a.msLeft - b.msLeft;
+          if (ui.sort === 'event') return a.eventTs - b.eventTs;
+          if (a.isSaved !== b.isSaved) return a.isSaved ? 1 : -1;
+          return a.msLeft - b.msLeft;
+        });
+
+        return list;
+      }
+
+      /* ------------------------------------------------------------------
+       * Clipboard, Toast, ICS Invite & CSV Export (Strict YYYY-MM-DD)
+       * ------------------------------------------------------------------ */
+      let toastTimer = null;
+      function showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-msg');
+        const iconEl = document.getElementById('toast-icon');
+        if (!toast || !msgEl) return;
+        msgEl.textContent = message;
+        if (iconEl) {
+          iconEl.setAttribute('data-lucide', type === 'info' ? 'info' : type === 'error' ? 'alert-circle' : 'check');
+          iconEl.className = `w-4 h-4 shrink-0 ${type === 'error' ? 'text-rose-400' : type === 'info' ? 'text-blue-400' : 'text-emerald-400'}`;
+        }
+        toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        refreshIcons();
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+        }, 2200);
+      }
+
+      async function copyText(text, triggerBtn, copiedLabel = 'Copied!') {
+        let ok = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          } catch {
+            ok = false;
+          }
+        }
+        if (!ok) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try {
+            ok = document.execCommand('copy');
+          } catch {
+            ok = false;
+          }
+          document.body.removeChild(ta);
+        }
+
+        if (ok) {
+          showToast(copiedLabel);
+          if (triggerBtn) {
+            const origHTML = triggerBtn.dataset.origHtml || triggerBtn.innerHTML;
+            triggerBtn.dataset.origHtml = origHTML;
+            triggerBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i><span class="text-emerald-700">${copiedLabel}</span>`;
+            triggerBtn.classList.add('border-emerald-300', 'bg-emerald-50');
+            refreshIcons();
+            clearTimeout(Number(triggerBtn.dataset.resetTimer || 0));
+            const tid = setTimeout(() => {
+              triggerBtn.innerHTML = origHTML;
+              triggerBtn.classList.remove('border-emerald-300', 'bg-emerald-50');
+              refreshIcons();
+            }, 1800);
+            triggerBtn.dataset.resetTimer = String(tid);
+          }
+        } else {
+          showToast('Select text and press Ctrl/Cmd+C', 'error');
+        }
+      }
+
+      function escapeICS(str) {
+        return String(str || '')
+          .replace(/\\/g, '\\\\')
+          .replace(/\r?\n/g, '\\n')
+          .replace(/,/g, '\\,')
+          .replace(/;/g, '\\;');
+      }
+
+      function formatICSDateTime(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        const hh = String(dateObj.getHours()).padStart(2, '0');
+        const mm = String(dateObj.getMinutes()).padStart(2, '0');
+        return `${y}${m}${d}T${hh}${mm}00`;
+      }
+
+      function downloadICS({ title, description, dateYMD, hour = 10, durationMins = 30, filename = 'campus-order-followup.ics' }) {
+        const ymd = ensureYMD(dateYMD);
+        if (!ymd) {
+          showToast('Pick a follow-up date first', 'error');
+          return;
+        }
+        const start = parseLocalDate(ymd);
+        start.setHours(hour, 0, 0, 0);
+        const end = new Date(start.getTime() + durationMins * 60000);
+        const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}@campusorderclock`;
+
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Campus Order Clock//Sales Workspace//EN',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VEVENT',
+          `UID:${uid}`,
+          `DTSTAMP:${dtStamp}`,
+          `DTSTART:${formatICSDateTime(start)}`,
+          `DTEND:${formatICSDateTime(end)}`,
+          `SUMMARY:${escapeICS(title)}`,
+          `DESCRIPTION:${escapeICS(description)}`,
+          'BEGIN:VALARM',
+          'TRIGGER:-PT30M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeICS(title)}`,
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR',
+        ].join('\r\n');
+
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('.ics calendar invite downloaded');
+      }
+
+      function exportCSV() {
+        const leads = getAllLeads();
+        const headers = [
+          'Event Group', 'University', 'Stage', 'Data Confidence',
+          'Event Date (YYYY-MM-DD)', 'Production Cutoff (YYYY-MM-DD)', 'Countdown Status',
+          'Est. Units', 'Standard Unit Price ($)', 'Standard Total ($)',
+          'Rush Unit Price +20% ($)', 'Rush Total ($)', 'Savings Before Cutoff ($)',
+          'Follow-Up Date (YYYY-MM-DD)', 'Call Attempts', 'Checklist Progress',
+          'Contact Name', 'Contact Role', 'Contact Email', 'Contact Phone',
+          'Apparel Angle', 'Source URL', 'Notes'
+        ];
+        const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = leads.map((l) => [
+          l.name,
+          l.university,
+          l.stage,
+          l.confidence,
+          ensureYMD(l.eventDate),
+          ensureYMD(l.cutoffYMD),
+          l.isSaved ? 'Saved' : formatCountdownCompact(l.msLeft),
+          l.qty,
+          l.stdUnit.toFixed(2),
+          l.value.toFixed(2),
+          l.rushUnit.toFixed(2),
+          l.rushTotal.toFixed(2),
+          l.rushSavings.toFixed(2),
+          ensureYMD(l.followUpDate),
+          l.callAttempts,
+          `${l.checklistCount}/3`,
+          l.contactName,
+          l.contactRole,
+          l.email,
+          l.phone,
+          l.angle,
+          l.sourceUrl,
+          l.notes
+        ].map(cell).join(','));
+
+        const csv = [headers.map(cell).join(','), ...rows].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `campus-order-clock-pipeline-${addDaysYMD(0)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Exported ${leads.length} leads (YYYY-MM-DD dates)`);
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      /* ------------------------------------------------------------------
+       * Rendering
+       * ------------------------------------------------------------------ */
+      function renderAll() {
+        const allLeads = getAllLeads();
+        const filtered = getFilteredLeads(allLeads);
+
+        if (!ui.selectedLeadId || !allLeads.some((l) => l.id === ui.selectedLeadId)) {
+          ui.selectedLeadId = filtered[0]?.id || allLeads[0]?.id || null;
+        }
+
+        renderNav();
+        renderKPIs(allLeads);
+        renderFilterAndProgressBar(allLeads);
+        renderViewsVisibility();
+
+        if (ui.view === 'today') {
+          renderLeadList(filtered);
+          const selected = allLeads.find((l) => l.id === ui.selectedLeadId) || null;
+          renderCoPilot(selected);
+        } else if (ui.view === 'pipeline') {
+          renderPipelineBoard(filtered);
+        } else if (ui.view === 'calendar') {
+          renderCalendar(allLeads);
+        }
+
+        const repLabel = document.getElementById('rep-footer-label');
+        if (repLabel) repLabel.textContent = `Rep: ${state.repName}`;
+        const priceInput = document.getElementById('unit-price-input');
+        if (priceInput && document.activeElement !== priceInput) {
+          priceInput.value = state.unitPrice.toFixed(2);
+        }
+
+        refreshIcons();
+      }
+
+      function renderNav() {
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const active = btn.dataset.navView === ui.view;
+          btn.setAttribute('aria-current', active ? 'page' : 'false');
+          btn.classList.toggle('text-ink', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('text-inkSubtle', !active);
+          btn.classList.toggle('hover:text-ink', !active);
+          let line = btn.querySelector('.nav-underline');
+          if (active && !line) {
+            line = document.createElement('span');
+            line.className = 'nav-underline absolute bottom-0 inset-x-0 h-[2px] bg-ink rounded-t';
+            btn.appendChild(line);
+          } else if (!active && line) {
+            line.remove();
+          }
+        });
+      }
+
+      function renderKPIs(allLeads) {
+        const openLeads = allLeads.filter((l) => !l.isSaved);
+        const savedLeads = allLeads.filter((l) => l.isSaved);
+        const criticalLeads = openLeads.filter((l) => l.isCritical);
+        const overdueLeads = openLeads.filter((l) => l.isPastCutoff);
+        const urgentOnlyCount = criticalLeads.length - overdueLeads.length;
+        const dueTodayLeads = openLeads.filter((l) => l.isDueToday);
+
+        const openValue = openLeads.reduce((sum, l) => sum + l.value, 0);
+        const rushExposure = criticalLeads.reduce((sum, l) => sum + l.rushSavings, 0);
+        const savedValue = savedLeads.reduce((sum, l) => sum + l.value, 0);
+        const totalValue = openValue + savedValue;
+        const savedPct = totalValue > 0 ? Math.round((savedValue / totalValue) * 100) : 0;
+
+        document.getElementById('kpi-pipeline-value').textContent = formatUSD(openValue);
+        document.getElementById('kpi-pipeline-meta').textContent =
+          `${openLeads.length} open lead${openLeads.length === 1 ? '' : 's'} · ${formatUSD(rushExposure)} +20% rush risk`;
+
+        document.getElementById('kpi-critical-count').textContent = String(criticalLeads.length);
+        const badge = document.getElementById('kpi-critical-badge');
+        if (criticalLeads.length > 0) {
+          badge.classList.remove('hidden');
+          badge.textContent = overdueLeads.length > 0 ? `${overdueLeads.length} past cutoff` : 'Action now';
+        } else {
+          badge.classList.add('hidden');
+        }
+        document.getElementById('kpi-critical-meta').textContent =
+          criticalLeads.length > 0
+            ? `${overdueLeads.length} overdue · ${urgentOnlyCount} under 7 days`
+            : 'All open orders outside 7d rush window';
+
+        document.getElementById('kpi-saved-value').textContent = formatUSD(savedValue);
+        document.getElementById('kpi-saved-meta').textContent =
+          `${savedLeads.length} saved order${savedLeads.length === 1 ? '' : 's'} · ${savedPct}% of pipeline`;
+
+        document.getElementById('kpi-followups-count').textContent = String(dueTodayLeads.length);
+        document.getElementById('kpi-followups-meta').textContent =
+          dueTodayLeads.length > 0
+            ? `${dueTodayLeads.length} scheduled for today or overdue`
+            : 'No overdue follow-ups queued';
+
+        document.querySelectorAll('.kpi-card').forEach((card) => {
+          const k = card.dataset.kpiFilter;
+          const isActive =
+            (k === 'Saved' && ui.stageFilter === 'Saved' && !ui.specialFilter) ||
+            (k === 'Follow-Up Due' && ui.stageFilter === 'Follow-Up Due' && !ui.specialFilter) ||
+            ui.specialFilter === k;
+          card.classList.toggle('ring-2', isActive);
+          card.classList.toggle('ring-accent/40', isActive);
+          card.classList.toggle('border-accent', isActive);
+        });
+      }
+
+      function renderFilterAndProgressBar(allLeads) {
+        const bar = document.getElementById('stage-filter-bar');
+        bar.innerHTML = FILTER_PILLS.map((opt) => {
+          let count = 0;
+          if (opt === 'All') count = allLeads.length;
+          else if (opt === 'Follow-Up Due') count = allLeads.filter((l) => l.isDueToday).length;
+          else count = allLeads.filter((l) => l.stage === opt).length;
+
+          const active = !ui.specialFilter && ui.stageFilter === opt;
+          const dotColor =
+            opt === 'At Risk' ? 'bg-rose-500'
+              : opt === 'Follow-Up Due' ? 'bg-orange-500'
+              : opt === 'Contacted' ? 'bg-blue-600'
+              : opt === 'Quote Sent' ? 'bg-amber-500'
+              : opt === 'Saved' ? 'bg-emerald-600'
+              : '';
+
+          return `<button type="button" data-stage-filter="${opt}" class="min-h-[34px] sm:min-h-[30px] px-2.5 text-[12px] font-medium rounded-full border whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-ui ${
+            active
+              ? 'bg-ink text-white border-ink shadow-sm'
+              : 'bg-white text-inkMuted border-line hover:border-lineStrong hover:text-ink'
+          }">
+            ${dotColor ? `<span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-white/90' : dotColor}" aria-hidden="true"></span>` : ''}
+            <span>${opt}</span>
+            <span class="font-mono text-[11px] tabular-nums ${active ? 'text-white/80' : 'text-inkSubtle'}">${count}</span>
+          </button>`;
+        }).join('');
+
+        const clearBtn = document.getElementById('clear-special-filter-btn');
+        const clearLbl = document.getElementById('clear-special-filter-label');
+        if (ui.specialFilter) {
+          const labels = { 'at-risk-open': 'Open pipeline', 'critical': 'Critical (<7d)' };
+          clearLbl.textContent = labels[ui.specialFilter] || 'Filtered';
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+
+        // Multi-colored horizontal progress bar showing total dollar value per stage
+        const totalPipelineVal = allLeads.reduce((s, l) => s + l.value, 0);
+        const stageTotals = STAGES.map((stageName) => {
+          const amt = allLeads.filter((l) => l.stage === stageName).reduce((s, l) => s + l.value, 0);
+          const pct = totalPipelineVal > 0 ? (amt / totalPipelineVal) * 100 : 0;
+          return { stageName, amt, pct, style: STAGE_STYLES[stageName] };
+        });
+        const dueTodayVal = allLeads.filter((l) => l.isDueToday).reduce((s, l) => s + l.value, 0);
+
+        document.getElementById('stage-bar-total').textContent = `${formatUSD(totalPipelineVal)} total pipeline`;
+
+        document.getElementById('stage-progress-bar').innerHTML = stageTotals
+          .filter((st) => st.amt > 0)
+          .map((st) => `<div class="${st.style.bar} h-full transition-ui" style="width:${st.pct.toFixed(2)}%" title="${st.stageName}: ${formatUSD(st.amt)} (${Math.round(st.pct)}%)"></div>`)
+          .join('');
+
+        document.getElementById('stage-progress-legend').innerHTML =
+          stageTotals.map((st) => `
+            <span class="inline-flex items-center gap-1.5 tabular-nums">
+              <span class="w-2 h-2 rounded-sm ${st.style.bar} shrink-0" aria-hidden="true"></span>
+              <span class="font-medium text-inkMuted">${st.stageName}</span>
+              <span class="font-mono text-ink">${formatUSD(st.amt)}</span>
+              <span class="text-slate-400">(${Math.round(st.pct)}%)</span>
+            </span>`).join('') +
+          `<span class="inline-flex items-center gap-1.5 sm:ml-auto tabular-nums">
+            <span class="w-2 h-2 rounded-sm bg-orange-500 shrink-0" aria-hidden="true"></span>
+            <span class="font-medium text-orange-700">Follow-Up Due:</span>
+            <span class="font-mono font-semibold text-orange-800">${formatUSD(dueTodayVal)}</span>
+          </span>`;
+      }
+
+      function renderViewsVisibility() {
+        document.getElementById('view-today').classList.toggle('hidden', ui.view !== 'today');
+        document.getElementById('view-pipeline').classList.toggle('hidden', ui.view !== 'pipeline');
+        document.getElementById('view-calendar').classList.toggle('hidden', ui.view !== 'calendar');
+      }
+
+      function renderConfidenceBadge(confidence) {
+        if (confidence === 'Verified Calendar') {
+          return `<span class="inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap shrink-0">
+            <i data-lucide="badge-check" class="w-3 h-3"></i>Verified Calendar
+          </span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap shrink-0">
+          <i data-lucide="compass" class="w-3 h-3"></i>Estimated
+        </span>`;
+      }
+
+      function renderLeadList(leads) {
+        const container = document.getElementById('lead-list');
+        document.getElementById('queue-count-label').textContent = `${leads.length} event${leads.length === 1 ? '' : 's'}`;
+
+        if (leads.length === 0) {
+          container.innerHTML = `
+            <div class="px-6 py-14 text-center">
+              <div class="w-10 h-10 rounded-lg bg-subtle border border-line mx-auto flex items-center justify-center text-inkSubtle mb-3">
+                <i data-lucide="calendar-search" class="w-5 h-5"></i>
+              </div>
+              <p class="font-display text-[14.5px] font-semibold text-ink">No matching campus events</p>
+              <p class="text-[13px] text-inkSubtle mt-1 max-w-sm mx-auto">Adjust your search or stage filter, or add a new campus event to start tracking its production cutoff.</p>
+              <div class="mt-4 flex items-center justify-center gap-2">
+                <button type="button" id="empty-clear-filters" class="px-3 py-1.5 text-[12.5px] font-medium text-ink bg-white border border-line rounded-md hover:bg-subtle transition-ui">Clear Filters</button>
+                <button type="button" id="empty-add-lead" class="px-3 py-1.5 text-[12.5px] font-semibold text-white bg-ink rounded-md hover:bg-slate-800 transition-ui">Add Lead</button>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const todayYMD = addDaysYMD(0);
+        container.innerHTML = leads.map((lead) => {
+          const isSelected = lead.id === ui.selectedLeadId;
+          const st = STAGE_STYLES[lead.stage] || STAGE_STYLES['At Risk'];
+          const { days, hours, overdue } = formatCountdownParts(lead.msLeft);
+          const countdownColor = getCountdownToneClass(lead);
+          const rushActive = !lead.isSaved && lead.isPastCutoff;
+          const criticalSoon = !lead.isSaved && !lead.isPastCutoff && lead.daysLeftExact < 7;
+          const pct = lead.isSaved ? 100 : Math.min(100, Math.max(4, Math.round(((60 - lead.daysLeftExact) / 60) * 100)));
+          const barColor = lead.isSaved ? 'bg-emerald-500' : rushActive ? 'bg-rose-500' : criticalSoon ? 'bg-amber-500' : 'bg-blue-500';
+
+          return `
+            <div role="option" aria-selected="${isSelected}" tabindex="0" data-select-lead="${escapeHtml(lead.id)}"
+              class="lead-row group relative px-4 py-3.5 cursor-pointer transition-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
+                isSelected ? 'bg-accent-soft/60' : 'bg-white hover:bg-slate-50/90'
+              }">
+              <div class="flex items-start gap-3 sm:gap-4">
+                <!-- Live Countdown Clock Column -->
+                <div class="w-[74px] sm:w-[84px] shrink-0 pt-0.5 text-left">
+                  ${lead.isSaved ? `
+                    <div class="flex items-center gap-1 text-emerald-700 font-display text-[13px] font-bold">
+                      <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                      <span>Saved</span>
+                    </div>
+                    <div class="text-[11px] text-inkSubtle mt-0.5 tabular-nums">Event ${formatShortDate(lead.eventDate)}</div>
+                  ` : `
+                    <div data-countdown-lead="${escapeHtml(lead.id)}" data-countdown-mode="clock" class="font-mono text-[14.5px] sm:text-[15.5px] font-semibold tracking-tight leading-none tabular-nums ${countdownColor}">
+                      ${overdue ? `-${days}d ${String(hours).padStart(2, '0')}h` : `${days}d ${String(hours).padStart(2, '0')}h`}
+                    </div>
+                    <div class="text-[11px] mt-1 font-medium ${overdue ? 'text-rose-700' : criticalSoon ? 'text-amber-700' : 'text-inkSubtle'}">
+                      ${overdue ? '+20% rush on' : 'to cutoff'}
+                    </div>
+                    <div class="mt-1.5 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div>
+                    </div>
+                  `}
+                </div>
+
+                <!-- Lead Identity & Metadata -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <h3 class="font-display text-[14.5px] font-semibold text-ink truncate">${escapeHtml(lead.name)}</h3>
+                    ${renderConfidenceBadge(lead.confidence)}
+                    ${lead.isCustom ? `<span class="text-[11px] text-accent font-medium">Custom</span>` : ''}
+                  </div>
+
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-inkSubtle">
+                    <span class="text-inkMuted font-medium">${escapeHtml(lead.university)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">Event ${formatShortDate(lead.eventDate)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">Cutoff ${formatShortDate(lead.cutoffYMD)}</span>
+                  </div>
+
+                  <div class="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px]">
+                    <span class="font-mono text-inkMuted tabular-nums">${lead.qty} units</span>
+                    <span aria-hidden="true" class="text-slate-300">·</span>
+                    <span class="font-mono font-semibold text-ink tabular-nums">${formatUSD(lead.value)}</span>
+                    ${!lead.isSaved ? `
+                      <span aria-hidden="true" class="text-slate-300">·</span>
+                      <span class="${rushActive ? 'text-rose-700' : 'text-emerald-700'} font-medium tabular-nums">
+                        ${rushActive ? `+${formatUSD(lead.rushSavings)} rush` : `Save ${formatUSD(lead.rushSavings)}`}
+                      </span>
+                    ` : ''}
+                    ${lead.callAttempts > 0 ? `
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 text-inkMuted border border-line text-[11px] font-medium tabular-nums" title="Logged call attempts">
+                        <i data-lucide="phone" class="w-2.5 h-2.5"></i>${lead.callAttempts} ${lead.callAttempts === 1 ? 'attempt' : 'attempts'}
+                      </span>
+                    ` : ''}
+                    ${lead.checklistCount > 0 ? `
+                      <span aria-hidden="true" class="text-slate-300">·</span>
+                      <span class="text-inkSubtle tabular-nums">${lead.checklistCount}/3 prep</span>
+                    ` : ''}
+                    ${lead.followUpDate ? `
+                      <span aria-hidden="true" class="text-slate-300">·</span>
+                      <span class="${lead.isDueToday ? 'text-orange-700 font-semibold' : 'text-inkSubtle'} tabular-nums">
+                        Follow-up ${lead.followUpDate === todayYMD ? 'today' : formatShortDate(lead.followUpDate)}
+                      </span>
+                    ` : ''}
+                  </div>
+                </div>
+
+                <!-- Right Column: Inline Stage Select -->
+                <div class="shrink-0 flex flex-col items-end gap-2" data-stop-select="true">
+                  <select data-lead-stage="${escapeHtml(lead.id)}" aria-label="Stage for ${escapeHtml(lead.name)}"
+                    class="h-8 sm:h-7 pl-2 pr-5 text-[11.5px] font-semibold rounded border cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/25 transition-ui ${st.bg} ${st.text} ${st.border}">
+                    ${STAGES.map((s) => `<option value="${s}" ${s === lead.stage ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                  <span class="hidden sm:inline-flex items-center gap-1 text-[11px] ${isSelected ? 'text-accent font-medium' : 'text-inkSubtle group-hover:text-inkMuted'} transition-ui">
+                    <span>${isSelected ? 'Active' : 'Open pitch'}</span>
+                    <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                  </span>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderCoPilot(lead) {
+        const mount = document.getElementById('copilot-desktop-mount');
+        const mobileMount = document.getElementById('copilot-mobile-mount');
+        if (mobileMount) mobileMount.innerHTML = '';
+
+        if (!lead) {
+          mount.innerHTML = `
+            <div class="p-10 text-center">
+              <i data-lucide="mouse-pointer-click" class="w-6 h-6 text-inkSubtle mx-auto mb-2"></i>
+              <p class="font-display text-[14px] font-semibold text-ink">Select a campus lead</p>
+              <p class="text-[12.5px] text-inkSubtle mt-1">Click any row on the left to open scripts, rush savings, quote tools, and objection practice.</p>
+            </div>`;
+          return;
+        }
+
+        lastSavedNoteSnapshot[lead.id] = lead.notes;
+
+        const script = generateScript(lead, ui.channel, ui.tone);
+        const st = STAGE_STYLES[lead.stage] || STAGE_STYLES['At Risk'];
+        const countdownColor = getCountdownToneClass(lead);
+        const mailtoHref = `mailto:${encodeURIComponent(lead.email || '')}?subject=${encodeURIComponent(script.subject)}&body=${encodeURIComponent(script.body)}`;
+        const waHref = getWhatsAppHref(lead);
+        const linkedInHref = getLinkedInPresidentUrl(lead);
+        const telHref = lead.phone ? `tel:${lead.phone.replace(/[^\d+]/g, '')}` : '';
+
+        mount.innerHTML = `
+          <!-- Co-Pilot Header -->
+          <div class="p-4 sm:p-5 border-b border-line bg-white shrink-0">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-display text-[17px] font-bold text-ink leading-snug truncate">${escapeHtml(lead.name)}</h2>
+                  ${renderConfidenceBadge(lead.confidence)}
+                </div>
+                <p class="text-[13px] text-inkMuted mt-0.5 flex flex-wrap items-center gap-x-2">
+                  <span>${escapeHtml(lead.university)}</span>
+                  <span class="text-slate-300" aria-hidden="true">·</span>
+                  <span class="tabular-nums font-medium">Event ${formatFullDate(lead.eventDate)}</span>
+                  ${isSafeUrl(lead.sourceUrl) ? `
+                    <span class="text-slate-300" aria-hidden="true">·</span>
+                    <a href="${escapeHtml(lead.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-accent hover:underline">
+                      <span>Source</span>
+                      <i data-lucide="external-link" class="w-3 h-3"></i>
+                    </a>
+                  ` : ''}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <select data-lead-stage="${escapeHtml(lead.id)}" aria-label="Change stage"
+                  class="h-8 pl-2.5 pr-6 text-[12px] font-semibold rounded-md border cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/25 ${st.bg} ${st.text} ${st.border}">
+                  ${STAGES.map((s) => `<option value="${s}" ${s === lead.stage ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+                ${lead.isCustom ? `
+                  <button type="button" data-delete-lead="${escapeHtml(lead.id)}" title="Delete custom lead"
+                    class="p-1.5 text-inkSubtle hover:text-rose-700 hover:bg-rose-50 rounded-md border border-transparent hover:border-rose-200 transition-ui">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Live Rush-Fee Savings Comparison Box -->
+            <div class="mt-3.5 rounded-lg border border-line bg-slate-50/70 overflow-hidden">
+              <div class="px-3 py-1.5 border-b border-line/80 flex flex-wrap items-center justify-between gap-2 ${
+                lead.isSaved ? 'bg-emerald-50/70' : lead.isPastCutoff ? 'bg-rose-50/80' : lead.daysLeftExact < 7 ? 'bg-amber-50/80' : 'bg-slate-50'
+              }">
+                <span class="inline-flex items-center gap-1.5 text-[11.5px] font-semibold ${countdownColor}">
+                  <i data-lucide="${lead.isSaved ? 'shield-check' : lead.isPastCutoff ? 'alert-triangle' : 'clock'}" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>${lead.isSaved ? 'Locked before cutoff' : lead.isPastCutoff ? 'Past 10-day cutoff' : `Cutoff ${formatShortDate(lead.cutoffYMD)} (5:00 PM)`}</span>
+                </span>
+                <span data-countdown-lead="${escapeHtml(lead.id)}" data-countdown-mode="detail" class="font-mono text-[11.5px] font-medium tabular-nums ${lead.isSaved ? 'text-emerald-700' : countdownColor}">
+                  ${lead.isSaved ? `Reorder ~${formatShortDate(toYMD(new Date(lead.eventTs + 14 * DAY_MS)))}` : formatCountdownDetailed(lead.msLeft)}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 divide-x divide-line bg-white">
+                <div class="px-3 py-2.5">
+                  <div class="text-[11px] font-medium text-inkSubtle">Standard (${formatUSDExact(lead.stdUnit)}/u)</div>
+                  <div class="font-mono text-[14px] font-bold text-ink tabular-nums mt-0.5">${formatUSDExact(lead.value)}</div>
+                  <div class="text-[10.5px] text-inkSubtle tabular-nums">${lead.qty} units</div>
+                </div>
+                <div class="px-3 py-2.5">
+                  <div class="text-[11px] font-medium text-inkSubtle">Rush +20% (${formatUSDExact(lead.rushUnit)}/u)</div>
+                  <div class="font-mono text-[14px] font-semibold ${lead.isPastCutoff && !lead.isSaved ? 'text-rose-700' : 'text-inkMuted line-through'} tabular-nums mt-0.5">${formatUSDExact(lead.rushTotal)}</div>
+                  <div class="text-[10.5px] text-inkSubtle">Post-cutoff rate</div>
+                </div>
+                <div class="px-3 py-2.5 ${lead.isPastCutoff && !lead.isSaved ? 'bg-rose-50/60' : 'bg-emerald-50/60'}">
+                  <div class="text-[11px] font-semibold ${lead.isPastCutoff && !lead.isSaved ? 'text-rose-700' : 'text-emerald-700'}">
+                    ${lead.isPastCutoff && !lead.isSaved ? 'Rush Surcharge' : 'Club Saves'}
+                  </div>
+                  <div class="font-mono text-[14px] font-bold ${lead.isPastCutoff && !lead.isSaved ? 'text-rose-700' : 'text-emerald-700'} tabular-nums mt-0.5">${formatUSDExact(lead.rushSavings)}</div>
+                  <div class="text-[10.5px] ${lead.isPastCutoff && !lead.isSaved ? 'text-rose-600' : 'text-emerald-700'}">Order by ${formatShortDate(lead.cutoffYMD)}</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-2.5 text-[12.5px] text-inkMuted leading-relaxed">
+              <strong class="text-ink font-semibold">Brief:</strong> ${escapeHtml(lead.fact)}
+              ${lead.isSampleWindow ? `<span class="text-inkSubtle"> (Dynamic demo window)</span>` : ''}
+            </p>
+          </div>
+
+          <!-- Scrollable Co-Pilot Body -->
+          <div class="flex-1 overflow-y-auto custom-scroll p-4 sm:p-5 space-y-5 bg-[#FAFBFD]">
+
+            <!-- Pitch & Outbound Actions -->
+            <section aria-label="Pitch Script Generator" class="space-y-3">
+              <div class="flex items-center border-b border-line -mx-1 px-1 overflow-x-auto">
+                ${CHANNEL_TABS.map((ch) => {
+                  const active = ui.channel === ch.id;
+                  return `<button type="button" data-channel="${ch.id}" class="relative px-3 py-2 text-[12.5px] font-medium whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-ui ${
+                    active ? 'text-accent font-semibold' : 'text-inkSubtle hover:text-ink'
+                  }">
+                    <i data-lucide="${ch.icon}" class="w-3.5 h-3.5"></i>
+                    <span>${ch.label}</span>
+                    ${active ? `<span class="absolute bottom-0 inset-x-2 h-[2px] bg-accent rounded-t"></span>` : ''}
+                  </button>`;
+                }).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div role="group" aria-label="Pitch tone" class="inline-flex items-center gap-0.5 p-0.5 bg-subtle border border-line rounded-md">
+                  ${TONES.map((t) => {
+                    const active = ui.tone === t.id;
+                    return `<button type="button" data-tone="${t.id}" class="px-2.5 py-1 text-[11.5px] font-medium rounded whitespace-nowrap transition-ui ${
+                      active ? 'bg-white text-ink shadow-sm border border-line/70 font-semibold' : 'text-inkSubtle hover:text-ink'
+                    }">${t.label}</button>`;
+                  }).join('')}
+                </div>
+                <span class="text-[11px] text-inkSubtle">Auto-filled live variables</span>
+              </div>
+
+              ${ui.channel === 'email' ? `
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 bg-white border border-line rounded-md px-3 h-9">
+                    <label for="copilot-email-to" class="text-[11.5px] font-medium text-inkSubtle shrink-0">To</label>
+                    <input id="copilot-email-to" data-lead-email="${escapeHtml(lead.id)}" type="email" value="${escapeHtml(lead.email)}"
+                      placeholder="treasurer@university.edu"
+                      class="flex-1 text-[12.5px] text-ink bg-transparent focus:outline-none min-w-0" />
+                  </div>
+                  <div class="flex items-center gap-2 bg-white border border-line rounded-md px-3 py-1.5">
+                    <span class="text-[11.5px] font-medium text-inkSubtle shrink-0">Subject</span>
+                    <span id="copilot-script-subject" class="text-[12.5px] font-medium text-ink truncate">${escapeHtml(script.subject)}</span>
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="bg-white border border-line rounded-lg overflow-hidden">
+                <pre id="copilot-script-body" class="p-3.5 text-[13px] leading-relaxed text-ink font-sans whitespace-pre-wrap select-all">${escapeHtml(script.body)}</pre>
+
+                <!-- 1-Click Outbound & Treasurer Tools -->
+                <div class="px-3 py-2.5 border-t border-line bg-slate-50/70 space-y-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="copy-script-btn" class="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[32px] px-3 text-[12.5px] font-semibold text-ink bg-white hover:bg-subtle border border-line rounded-md transition-ui whitespace-nowrap">
+                      <i data-lucide="copy" class="w-3.5 h-3.5 text-inkSubtle"></i>
+                      <span>Copy</span>
+                      <kbd class="hidden sm:inline-block ml-0.5 font-mono text-[10px] text-inkSubtle bg-slate-100 border border-line rounded px-1">C</kbd>
+                    </button>
+
+                    <a id="copilot-mailto-btn" href="${mailtoHref}" class="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[32px] px-3 text-[12.5px] font-semibold text-white bg-accent hover:bg-accent-hover rounded-md transition-ui whitespace-nowrap">
+                      <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                      <span>Email</span>
+                    </a>
+
+                    <a id="copilot-wa-btn" href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[32px] px-3 text-[12.5px] font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-md transition-ui whitespace-nowrap">
+                      <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                      <span>WhatsApp Pitch</span>
+                    </a>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <a href="${linkedInHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[32px] px-2.5 text-[12px] font-medium text-ink bg-white hover:bg-subtle border border-line rounded-md transition-ui whitespace-nowrap">
+                      <i data-lucide="linkedin" class="w-3.5 h-3.5 text-[#0A66C2]"></i>
+                      <span>Find Org President on LinkedIn</span>
+                    </a>
+
+                    <button type="button" id="copy-treasurer-btn" data-treasurer-lead="${escapeHtml(lead.id)}" class="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[32px] px-2.5 text-[12px] font-medium text-ink bg-white hover:bg-subtle border border-line rounded-md transition-ui whitespace-nowrap">
+                      <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-inkSubtle"></i>
+                      <span>Copy Treasurer Note</span>
+                    </button>
+
+                    <button type="button" id="open-quote-pdf-btn" data-quote-lead="${escapeHtml(lead.id)}" class="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[32px] px-2.5 text-[12px] font-semibold text-ink bg-white hover:bg-subtle border border-lineStrong rounded-md transition-ui whitespace-nowrap">
+                      <i data-lucide="file-text" class="w-3.5 h-3.5 text-accent"></i>
+                      <span>Generate Quote PDF</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Editable Decision-Maker Contact Card -->
+            <section aria-label="Decision-Maker Contact Card" class="space-y-2.5 pt-1 border-t border-line">
+              <div class="pt-3 flex items-center justify-between gap-2">
+                <h3 class="font-display text-[13px] font-semibold text-ink">Decision-Maker Contact</h3>
+                <span class="text-[11px] text-inkSubtle">Auto-wires Email &amp; WhatsApp</span>
+              </div>
+              <div class="bg-white border border-line rounded-lg p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="dm-name" class="block text-[11px] font-medium text-inkSubtle mb-1">Contact Name</label>
+                  <input id="dm-name" data-lead-contact="contactName" data-lead-id="${escapeHtml(lead.id)}" type="text" value="${escapeHtml(lead.contactName)}" placeholder="e.g. Maya Patel"
+                    class="w-full h-9 sm:h-8 px-2.5 text-[12.5px] bg-slate-50/70 border border-line rounded-md text-ink focus:bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+                </div>
+                <div>
+                  <label for="dm-role" class="block text-[11px] font-medium text-inkSubtle mb-1">Title / Role</label>
+                  <input id="dm-role" data-lead-contact="contactRole" data-lead-id="${escapeHtml(lead.id)}" type="text" value="${escapeHtml(lead.contactRole)}" placeholder="Apparel Chair / Treasurer"
+                    class="w-full h-9 sm:h-8 px-2.5 text-[12.5px] bg-slate-50/70 border border-line rounded-md text-ink focus:bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+                </div>
+                <div>
+                  <label for="dm-email" class="block text-[11px] font-medium text-inkSubtle mb-1">Email</label>
+                  <input id="dm-email" data-lead-email="${escapeHtml(lead.id)}" type="email" value="${escapeHtml(lead.email)}" placeholder="treasurer@campusorg.edu"
+                    class="w-full h-9 sm:h-8 px-2.5 text-[12.5px] bg-slate-50/70 border border-line rounded-md text-ink focus:bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label for="dm-phone" class="block text-[11px] font-medium text-inkSubtle">Phone Number</label>
+                    ${telHref ? `<a id="dm-tel-link" href="${escapeHtml(telHref)}" class="text-[10.5px] font-medium text-accent hover:underline">Tap to dial</a>` : ''}
+                  </div>
+                  <input id="dm-phone" data-lead-contact="phone" data-lead-id="${escapeHtml(lead.id)}" type="tel" value="${escapeHtml(lead.phone)}" placeholder="+1 (555) 234-5678"
+                    class="w-full h-9 sm:h-8 px-2.5 text-[12.5px] font-mono bg-slate-50/70 border border-line rounded-md text-ink focus:bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15" />
+                </div>
+              </div>
+            </section>
+
+            <!-- 1-Click Call Outcome Logger & Attempt Counter -->
+            <section aria-label="Call Outcome Logger" class="space-y-2.5 pt-1 border-t border-line">
+              <div class="pt-3 flex items-center justify-between gap-2">
+                <h3 class="font-display text-[13px] font-semibold text-ink">Quick-Log Call Outcome</h3>
+                <span id="call-attempts-counter" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 border border-line font-mono text-[11px] font-semibold text-ink tabular-nums">
+                  <i data-lucide="phone" class="w-3 h-3 text-inkSubtle"></i>${lead.callAttempts} ${lead.callAttempts === 1 ? 'attempt' : 'attempts'}
+                </span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-log-outcome="No Answer" data-outcome-lead="${escapeHtml(lead.id)}"
+                  class="min-h-[38px] sm:min-h-[34px] px-2.5 text-[12px] font-medium rounded-md border border-line bg-white hover:bg-amber-50 hover:border-amber-300 hover:text-amber-800 text-ink transition-ui">
+                  No Answer
+                </button>
+                <button type="button" data-log-outcome="Left Voicemail" data-outcome-lead="${escapeHtml(lead.id)}"
+                  class="min-h-[38px] sm:min-h-[34px] px-2.5 text-[12px] font-medium rounded-md border border-line bg-white hover:bg-slate-100 text-ink transition-ui">
+                  Left Voicemail
+                </button>
+                <button type="button" data-log-outcome="Connected" data-outcome-lead="${escapeHtml(lead.id)}"
+                  class="min-h-[38px] sm:min-h-[34px] px-2.5 text-[12px] font-semibold rounded-md border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-800 transition-ui">
+                  Connected
+                </button>
+                <button type="button" data-log-outcome="Quote Sent" data-outcome-lead="${escapeHtml(lead.id)}"
+                  class="min-h-[38px] sm:min-h-[34px] px-2.5 text-[12px] font-semibold rounded-md border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition-ui">
+                  Quote Sent
+                </button>
+              </div>
+              <p class="text-[11px] text-inkSubtle">Clicking <span class="font-medium text-inkMuted">No Answer</span> automatically schedules the next follow-up for +2 days.</p>
+            </section>
+
+            <!-- Pre-Call Checklist -->
+            <section aria-label="Pre-Call Checklist" class="space-y-2.5 pt-1 border-t border-line">
+              <div class="pt-3 flex items-center justify-between">
+                <h3 class="font-display text-[13px] font-semibold text-ink">Pre-Call Checklist</h3>
+                <span id="checklist-count-label" class="font-mono text-[11.5px] font-medium ${lead.checklistCount === 3 ? 'text-emerald-700' : 'text-inkSubtle'} tabular-nums">${lead.checklistCount}/3 ready</span>
+              </div>
+              <div class="bg-white border border-line rounded-lg divide-y divide-line overflow-hidden">
+                ${CHECKLIST_ITEMS.map((item) => {
+                  const checked = lead.checklist[item.key];
+                  return `
+                    <label class="flex items-center gap-3 px-3.5 py-2.5 min-h-[42px] cursor-pointer hover:bg-slate-50 transition-ui select-none">
+                      <input type="checkbox" data-checklist-lead="${escapeHtml(lead.id)}" data-checklist-key="${item.key}" ${checked ? 'checked' : ''}
+                        class="w-4 h-4 rounded border-slate-300 text-accent focus:ring-accent accent-[#2563EB] cursor-pointer" />
+                      <span class="text-[12.5px] font-medium ${checked ? 'line-through text-inkSubtle' : 'text-ink'}">${escapeHtml(item.label)}</span>
+                    </label>`;
+                }).join('')}
+              </div>
+            </section>
+
+            <!-- Follow-Up Scheduler & Call Notes -->
+            <section aria-label="Follow-Up Scheduler and Notes" class="space-y-3 pt-1 border-t border-line">
+              <div class="flex items-center justify-between pt-3">
+                <h3 class="font-display text-[13px] font-semibold text-ink">Follow-Up &amp; Call Notes</h3>
+                <span id="note-saved-indicator" class="text-[11px] text-inkSubtle">Saved locally</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-2 bg-white border border-line rounded-md px-2.5 h-10 sm:h-9 flex-1 min-w-[165px]">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-inkSubtle shrink-0"></i>
+                  <input type="date" id="followup-date-input" data-lead-followup="${escapeHtml(lead.id)}" value="${escapeHtml(lead.followUpDate)}"
+                    aria-label="Follow-up date"
+                    class="flex-1 text-[12.5px] font-mono text-ink bg-transparent focus:outline-none min-w-0" />
+                </div>
+                <button type="button" id="download-ics-btn" data-ics-lead="${escapeHtml(lead.id)}"
+                  class="inline-flex items-center gap-1.5 h-10 sm:h-9 px-3 text-[12.5px] font-medium text-ink bg-white hover:bg-subtle border border-line rounded-md whitespace-nowrap transition-ui">
+                  <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-accent"></i>
+                  <span>Download .ics Invite</span>
+                </button>
+              </div>
+
+              <textarea id="lead-notes-input" data-lead-notes="${escapeHtml(lead.id)}" rows="3"
+                placeholder="Log treasurer contacts, shirt sizes, past vendor pricing, or next call commitments..."
+                class="w-full p-3 text-[12.5px] leading-relaxed bg-white border border-line rounded-md text-ink placeholder:text-slate-400 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 resize-none">${escapeHtml(lead.notes)}</textarea>
+            </section>
+
+            <!-- Compact Timestamped Activity Timeline -->
+            <section aria-label="Activity Timeline" class="space-y-2.5 pt-1 border-t border-line">
+              <div class="pt-3 flex items-center justify-between">
+                <h3 class="font-display text-[13px] font-semibold text-ink">Activity Timeline</h3>
+                <span class="text-[11px] text-inkSubtle tabular-nums">${lead.activity.length} log${lead.activity.length === 1 ? '' : 's'}</span>
+              </div>
+              <div id="activity-timeline-list" class="bg-white border border-line rounded-lg divide-y divide-line overflow-hidden">
+                ${renderActivityItemsHTML(lead.activity)}
+              </div>
+            </section>
+
+            <!-- STRICTLY PRESERVED ORIGINAL OBJECTION-HANDLING SECTION, COPY & INTERACTIVE BEHAVIOR -->
+            <section id="objection-section" aria-label="Objection handling" class="orig-objections pt-1 border-t border-line">
+              <h2 class="pt-3 font-display text-[13px] font-semibold text-ink">Say your answer aloud, then compare</h2>
+              ${O.map((o) => `<article><strong>“${o[0]}”</strong><details><summary>Show my reply</summary><p>${o[1]}</p></details></article>`).join('')}
+            </section>
+          </div>
+        `;
+      }
+
+      function renderActivityItemsHTML(activity) {
+        if (!activity || activity.length === 0) {
+          return `<div class="px-3.5 py-3 text-[12px] text-inkSubtle">No activity recorded yet. Stage updates and saved notes appear here automatically.</div>`;
+        }
+        return activity.slice(0, 8).map((ev) => `
+          <div class="px-3.5 py-2 flex items-start justify-between gap-3 text-[12px]">
+            <span class="text-ink leading-snug">${escapeHtml(ev.text)}</span>
+            <span class="font-mono text-[10.5px] text-inkSubtle whitespace-nowrap shrink-0 tabular-nums pt-0.5">${formatTimestamp(ev.ts)}</span>
+          </div>`).join('');
+      }
+
+      function renderQuoteModal(lead) {
+        const sheet = document.getElementById('quote-print-sheet');
+        if (!sheet || !lead) return;
+        const quoteNo = `COC-${lead.eventDate.replace(/-/g, '').slice(2)}-${String(lead.qty)}`;
+        const issuedDate = formatFullDate(addDaysYMD(0));
+        const rep = state.repName || 'Jannatur';
+
+        sheet.innerHTML = `
+          <div class="space-y-7">
+            <!-- Letterhead -->
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-slate-200">
+              <div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-8 h-8 shrink-0" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="#0F172A"></rect>
+                    <circle cx="16" cy="16" r="9" fill="none" stroke="#FFFFFF" stroke-width="2.2"></circle>
+                    <line x1="16" y1="16" x2="20.6" y2="13.3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></line>
+                    <circle cx="16" cy="7" r="2.2" fill="#6366F1" stroke="#0F172A" stroke-width="1.2"></circle>
+                  </svg>
+                  <span class="font-display text-[18px] font-bold tracking-tight text-ink">Campus Order Clock</span>
+                </div>
+                <p class="text-[12.5px] text-inkSubtle mt-1.5">Custom Collegiate Apparel &amp; Event Fulfillment Proposal</p>
+              </div>
+              <div class="text-left sm:text-right text-[12.5px]">
+                <div class="font-mono font-semibold text-ink">Quote #${escapeHtml(quoteNo)}</div>
+                <div class="text-inkSubtle mt-0.5">Issued: ${issuedDate}</div>
+                <div class="text-inkSubtle">Prepared by: ${escapeHtml(rep)}</div>
+              </div>
+            </div>
+
+            <!-- Prepared For & Key Dates -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[13px]">
+              <div class="space-y-1">
+                <div class="text-[11px] font-semibold text-inkSubtle uppercase tracking-wider">Prepared For</div>
+                <div class="font-display text-[16px] font-bold text-ink">${escapeHtml(lead.name)}</div>
+                <div class="text-inkMuted font-medium">${escapeHtml(lead.university)}</div>
+                <div class="text-[12.5px] text-inkSubtle">Scope: ${escapeHtml(lead.angle)}</div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-lg p-3.5">
+                <div>
+                  <div class="text-[11px] font-medium text-inkSubtle">Event Date</div>
+                  <div class="font-mono text-[13px] font-bold text-ink mt-0.5 tabular-nums">${formatFullDate(lead.eventDate)}</div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-medium text-inkSubtle">Production Cutoff</div>
+                  <div class="font-mono text-[13px] font-bold text-rose-700 mt-0.5 tabular-nums">${formatFullDate(lead.cutoffYMD)}</div>
+                </div>
+                <div class="col-span-2 pt-2 border-t border-slate-200 text-[11.5px] text-inkMuted">
+                  10-day standard production turnaround prior to event date.
+                </div>
+              </div>
+            </div>
+
+            <!-- Pricing Comparison Table -->
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+              <table class="w-full text-left border-collapse text-[13px]">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11.5px] text-inkSubtle">
+                    <th class="px-4 py-2.5 font-semibold">Pricing Option</th>
+                    <th class="px-4 py-2.5 font-semibold text-right">Units</th>
+                    <th class="px-4 py-2.5 font-semibold text-right">Unit Price</th>
+                    <th class="px-4 py-2.5 font-semibold text-right">Total</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="px-4 py-3.5">
+                      <div class="font-semibold text-ink">Standard Production Total</div>
+                      <div class="text-[11.5px] text-inkSubtle">Order &amp; artwork approved on or before ${formatFullDate(lead.cutoffYMD)}</div>
+                    </td>
+                    <td class="px-4 py-3.5 font-mono text-right tabular-nums">${lead.qty}</td>
+                    <td class="px-4 py-3.5 font-mono text-right tabular-nums">${formatUSDExact(lead.stdUnit)}</td>
+                    <td class="px-4 py-3.5 font-mono font-bold text-ink text-right tabular-nums">${formatUSDExact(lead.value)}</td>
+                  </tr>
+                  <tr class="bg-slate-50/40">
+                    <td class="px-4 py-3.5">
+                      <div class="font-medium text-inkMuted">Post-Cutoff Rush Total (+20%)</div>
+                      <div class="text-[11.5px] text-inkSubtle">Applies to orders finalized after ${formatFullDate(lead.cutoffYMD)}</div>
+                    </td>
+                    <td class="px-4 py-3.5 font-mono text-right text-inkMuted tabular-nums">${lead.qty}</td>
+                    <td class="px-4 py-3.5 font-mono text-right text-inkMuted tabular-nums">${formatUSDExact(lead.rushUnit)}</td>
+                    <td class="px-4 py-3.5 font-mono font-semibold text-inkMuted text-right tabular-nums">${formatUSDExact(lead.rushTotal)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Savings Highlight Box -->
+            <div class="rounded-lg border border-emerald-200 bg-emerald-50/70 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-display text-[13.5px] font-bold text-emerald-900">Early-Approval Savings Amount</div>
+                <p class="text-[12px] text-emerald-800 mt-0.5">Approve artwork before ${formatFullDate(lead.cutoffYMD)} to save 20% rush shipping &amp; expedite fees.</p>
+              </div>
+              <div class="font-mono text-[22px] font-bold text-emerald-800 tabular-nums">${formatUSDExact(lead.rushSavings)}</div>
+            </div>
+
+            <!-- Terms & Delivery Guarantee -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 text-[12px] text-inkMuted leading-relaxed">
+              <div>
+                <div class="font-semibold text-ink mb-1">Delivery Guarantee</div>
+                <p>Orders approved with final size breakdown and vector artwork prior to the 10-day production cutoff receive guaranteed delivery prior to ${formatFullDate(lead.eventDate)}.</p>
+              </div>
+              <div>
+                <div class="font-semibold text-ink mb-1">Approval &amp; Treasurer Note</div>
+                <p>Digital proof and PO-ready invoice issued within 24 hours. Estimated pricing and quantities are valid for 7 days from issue date and subject to final artwork verification.</p>
+              </div>
+            </div>
+
+            <!-- Signature Footer -->
+            <div class="pt-6 border-t border-slate-200 grid grid-cols-2 gap-8 text-[12px]">
+              <div>
+                <div class="h-8 border-b border-slate-300 mb-1.5"></div>
+                <div class="text-inkSubtle">Student Organization Officer / Treasurer Approval</div>
+              </div>
+              <div>
+                <div class="h-8 border-b border-slate-300 mb-1.5 flex items-end pb-1 font-medium text-ink">${escapeHtml(rep)}</div>
+                <div class="text-inkSubtle">Account Representative · Campus Order Clock</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderPipelineBoard(leads) {
+        const board = document.getElementById('pipeline-board');
+        board.innerHTML = STAGES.map((stageName, stageIdx) => {
+          const items = leads.filter((l) => l.stage === stageName);
+          const colVal = items.reduce((s, l) => s + l.value, 0);
+          const st = STAGE_STYLES[stageName];
+          const prevStage = STAGES[stageIdx - 1];
+          const nextStage = STAGES[stageIdx + 1];
+
+          return `
+            <div data-kanban-column="${stageName}" class="kanban-col bg-white border border-line rounded-lg shadow-panel flex flex-col overflow-hidden min-h-[280px] transition-ui">
+              <div class="px-3.5 py-3 border-b border-line bg-slate-50/70 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full ${st.bar} shrink-0" aria-hidden="true"></span>
+                  <h3 class="font-display text-[13.5px] font-semibold text-ink truncate">${stageName}</h3>
+                  <span class="font-mono text-[11.5px] text-inkSubtle tabular-nums">${items.length}</span>
+                </div>
+                <span class="font-mono text-[12.5px] font-semibold text-ink tabular-nums shrink-0">${formatUSD(colVal)}</span>
+              </div>
+
+              <div class="p-2.5 space-y-2.5 flex-1">
+                ${items.length === 0 ? `
+                  <div class="py-10 px-3 text-center text-[12px] text-inkSubtle border border-dashed border-line rounded-md">Drop a lead here</div>
+                ` : items.map((lead) => `
+                  <div draggable="true" data-kanban-card="${escapeHtml(lead.id)}"
+                    class="kanban-card p-3 rounded-md border border-line bg-white hover:border-lineStrong cursor-grab active:cursor-grabbing transition-ui">
+                    <div class="flex items-start justify-between gap-2">
+                      <button type="button" data-open-from-board="${escapeHtml(lead.id)}" class="text-left font-display text-[13px] font-semibold text-ink hover:text-accent transition-ui leading-snug">
+                        ${escapeHtml(lead.name)}
+                      </button>
+                      <span class="font-mono text-[12px] font-semibold text-ink tabular-nums shrink-0">${formatUSD(lead.value)}</span>
+                    </div>
+                    <p class="text-[12px] text-inkSubtle mt-0.5">${escapeHtml(lead.university)} · ${lead.qty} units</p>
+
+                    <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+                      ${lead.isSaved ? `
+                        <span class="text-emerald-700 font-medium tabular-nums">Reorder: ${formatShortDate(toYMD(new Date(lead.eventTs + 14 * DAY_MS)))}</span>
+                      ` : `
+                        <span data-countdown-lead="${escapeHtml(lead.id)}" data-countdown-mode="compact" class="font-mono font-medium tabular-nums ${getCountdownToneClass(lead)}">
+                          ${formatCountdownCompact(lead.msLeft)}
+                        </span>
+                      `}
+                      ${lead.callAttempts > 0 ? `
+                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-line text-inkMuted font-medium tabular-nums">
+                          <i data-lucide="phone" class="w-2.5 h-2.5"></i>${lead.callAttempts}
+                        </span>
+                      ` : ''}
+                      ${lead.contactName ? `<span class="text-inkSubtle truncate">${escapeHtml(lead.contactName)}</span>` : ''}
+                    </div>
+
+                    <div class="mt-2.5 pt-2 border-t border-line/70 flex items-center justify-between gap-1.5">
+                      <select data-lead-stage="${escapeHtml(lead.id)}" aria-label="Move ${escapeHtml(lead.name)} stage"
+                        class="h-7 pl-1.5 pr-5 text-[11px] font-medium rounded border cursor-pointer focus:outline-none ${st.bg} ${st.text} ${st.border}">
+                        ${STAGES.map((s) => `<option value="${s}" ${s === lead.stage ? 'selected' : ''}>${s}</option>`).join('')}
+                      </select>
+                      <div class="flex items-center gap-1 shrink-0">
+                        ${prevStage ? `
+                          <button type="button" data-advance-lead="${escapeHtml(lead.id)}" data-advance-to="${prevStage}" title="Move to ${prevStage}" aria-label="Move to ${prevStage}"
+                            class="w-7 h-7 inline-flex items-center justify-center rounded border border-line bg-white hover:bg-subtle text-inkMuted hover:text-ink transition-ui">
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                          </button>
+                        ` : ''}
+                        ${nextStage ? `
+                          <button type="button" data-advance-lead="${escapeHtml(lead.id)}" data-advance-to="${nextStage}" title="Move to ${nextStage}" aria-label="Move to ${nextStage}"
+                            class="w-7 h-7 inline-flex items-center justify-center rounded border border-line bg-white hover:bg-accent-soft hover:border-accent-border text-accent transition-ui">
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                          </button>
+                        ` : ''}
+                      </div>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderCalendar(allLeads) {
+        const container = document.getElementById('calendar-list');
+        const todayYMD = addDaysYMD(0);
+        const events = [];
+
+        allLeads.forEach((lead) => {
+          if (lead.followUpDate) {
+            events.push({
+              dateYMD: lead.followUpDate,
+              kind: 'Follow-Up',
+              kindStyle: 'bg-blue-50 text-blue-700 border-blue-200',
+              lead,
+              title: `Follow up: ${lead.name} (${lead.university})`,
+              desc: `Scheduled sales follow-up. Stage: ${lead.stage}. Est. value: ${formatUSDExact(lead.value)}. ${lead.notes || ''}`.trim(),
+            });
+          }
+          events.push({
+            dateYMD: lead.cutoffYMD,
+            kind: 'Cutoff (-10d)',
+            kindStyle: lead.isSaved
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+              : lead.isPastCutoff
+                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                : 'bg-amber-50 text-amber-800 border-amber-200',
+            lead,
+            title: `Production Cutoff: ${lead.name}`,
+            desc: `Last day for standard 10-day production before +20% rush fee (${formatUSDExact(lead.rushSavings)}) applies. Qty: ${lead.qty} units.`,
+          });
+          events.push({
+            dateYMD: lead.eventDate,
+            kind: 'Event Day',
+            kindStyle: 'bg-slate-100 text-slate-700 border-slate-200',
+            lead,
+            title: `Event: ${lead.name} (${lead.university})`,
+            desc: `${lead.fact} Source: ${lead.sourceUrl || 'N/A'}`,
+          });
+        });
+
+        events.sort((a, b) => a.dateYMD.localeCompare(b.dateYMD));
+
+        let lastMonth = '';
+        container.innerHTML = events.map((ev) => {
+          const d = parseLocalDate(ev.dateYMD);
+          const monthLabel = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+          const header = monthLabel !== lastMonth
+            ? `<div class="px-5 py-2 bg-slate-50/90 text-[12px] font-semibold text-inkMuted font-display border-t border-line first:border-t-0">${(lastMonth = monthLabel)}</div>`
+            : '';
+          const isToday = ev.dateYMD === todayYMD;
+          const isPast = ev.dateYMD < todayYMD;
+
+          return `${header}
+            <div class="px-5 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 ${isPast && ev.kind !== 'Event Day' ? 'opacity-70' : ''} hover:bg-slate-50/60 transition-ui">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-16 shrink-0 font-mono text-[12.5px] font-semibold tabular-nums ${isToday ? 'text-accent' : 'text-ink'}">
+                  ${formatShortDate(ev.dateYMD)}
+                  ${isToday ? '<span class="block text-[10px] font-sans font-semibold text-accent">Today</span>' : ''}
+                </div>
+                <span class="inline-flex items-center text-[11px] font-semibold px-1.5 py-0.5 rounded border whitespace-nowrap shrink-0 ${ev.kindStyle}">${ev.kind}</span>
+                <div class="min-w-0">
+                  <button type="button" data-open-from-board="${escapeHtml(ev.lead.id)}" class="text-[13.5px] font-semibold text-ink hover:text-accent transition-ui truncate block text-left">
+                    ${escapeHtml(ev.lead.name)}
+                  </button>
+                  <p class="text-[12px] text-inkSubtle truncate">${escapeHtml(ev.lead.university)} · ${ev.lead.qty} units · ${formatUSD(ev.lead.value)}</p>
+                </div>
+              </div>
+              <button type="button"
+                data-cal-ics-title="${escapeHtml(ev.title)}"
+                data-cal-ics-desc="${escapeHtml(ev.desc)}"
+                data-cal-ics-date="${escapeHtml(ev.dateYMD)}"
+                data-cal-ics-file="${escapeHtml(ev.lead.id)}-${ev.kind.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics"
+                class="inline-flex items-center gap-1.5 h-8 px-2.5 text-[12px] font-medium text-ink bg-white hover:bg-subtle border border-line rounded-md whitespace-nowrap shrink-0 transition-ui">
+                <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-inkSubtle"></i>
+                <span>.ics Invite</span>
+              </button>
+            </div>`;
+        }).join('');
+      }
+
+      /* ------------------------------------------------------------------
+       * Live 1-Second Clock Ticker
+       * ------------------------------------------------------------------ */
+      function tickCountdowns() {
+        const now = Date.now();
+        const leadMap = new Map(getAllLeads().map((l) => [l.id, l]));
+        document.querySelectorAll('[data-countdown-lead]').forEach((el) => {
+          const lead = leadMap.get(el.dataset.countdownLead);
+          if (!lead || lead.isSaved) return;
+          const msLeft = lead.cutoffTs - now;
+          const mode = el.dataset.countdownMode;
+          if (mode === 'clock') {
+            const { days, hours, overdue } = formatCountdownParts(msLeft);
+            el.textContent = overdue
+              ? `-${days}d ${String(hours).padStart(2, '0')}h`
+              : `${days}d ${String(hours).padStart(2, '0')}h`;
+          } else if (mode === 'detail') {
+            el.textContent = formatCountdownDetailed(msLeft);
+          } else if (mode === 'compact') {
+            el.textContent = formatCountdownCompact(msLeft);
+          }
+        });
+      }
+      setInterval(tickCountdowns, 1000);
+
+      /* ------------------------------------------------------------------
+       * Modal Management
+       * ------------------------------------------------------------------ */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        if (id === 'how-modal') {
+          const repInput = document.getElementById('rep-name-modal-input');
+          if (repInput) repInput.value = state.repName;
+        }
+        if (id === 'add-lead-modal') {
+          const dateEl = document.getElementById('f-date');
+          if (dateEl && !dateEl.value) dateEl.value = addDaysYMD(18);
+          updateAddLeadPreview();
+          setTimeout(() => document.getElementById('f-name')?.focus(), 40);
+        }
+        refreshIcons();
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        const anyOpen = ['how-modal', 'add-lead-modal', 'reset-modal', 'mobile-copilot-modal', 'quote-modal']
+          .some((mid) => !document.getElementById(mid)?.classList.contains('hidden'));
+        if (!anyOpen) document.body.classList.remove('overflow-hidden');
+      }
+
+      function updateAddLeadPreview() {
+        const prev = document.getElementById('f-preview');
+        const dateVal = document.getElementById('f-date')?.value;
+        const qtyVal = Number(document.getElementById('f-qty')?.value || 0);
+        if (!prev) return;
+        if (!dateVal) {
+          prev.innerHTML = '<span>Select an event date &amp; quantity to preview cutoff and deal value.</span>';
+          return;
+        }
+        const cutoffTs = getCutoffTimestamp(dateVal);
+        const msLeft = cutoffTs - Date.now();
+        const stdTotal = qtyVal > 0 ? qtyVal * state.unitPrice : 0;
+        const saveTotal = qtyVal > 0 ? stdTotal * (RUSH_MULTIPLIER - 1) : 0;
+        const isPast = msLeft <= 0;
+        prev.innerHTML = `
+          <div>
+            <span class="font-medium text-ink">Cutoff:</span>
+            <span class="font-mono ${isPast ? 'text-rose-700 font-semibold' : 'text-inkMuted'}">${toYMD(new Date(cutoffTs))} (${formatCountdownCompact(msLeft)})</span>
+          </div>
+          <div class="font-mono text-right tabular-nums">
+            <span class="text-ink font-semibold">${qtyVal > 0 ? formatUSDExact(stdTotal) : '—'}</span>
+            <span class="text-emerald-700">${qtyVal > 0 ? ` · saves ${formatUSDExact(saveTotal)}` : ''}</span>
+          </div>`;
+      }
+
+      /* ------------------------------------------------------------------
+       * Event Delegation
+       * ------------------------------------------------------------------ */
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+
+        const closeBtn = target.closest('[data-close-modal]');
+        if (closeBtn) {
+          closeModal(closeBtn.dataset.closeModal);
+          return;
+        }
+
+        if (target.closest('#brand-home-btn')) {
+          ui.view = 'today';
+          ui.specialFilter = null;
+          ui.stageFilter = 'All';
+          renderAll();
+          return;
+        }
+
+        const navBtn = target.closest('[data-nav-view]');
+        if (navBtn) {
+          ui.view = navBtn.dataset.navView;
+          renderAll();
+          return;
+        }
+
+        if (target.closest('#open-how-btn') || target.closest('#mobile-how-btn')) {
+          openModal('how-modal');
+          return;
+        }
+        if (target.closest('#open-reset-btn') || target.closest('#mobile-reset-btn')) {
+          openModal('reset-modal');
+          return;
+        }
+        if (target.closest('#open-add-lead-btn') || target.closest('#toolbar-new-lead-btn') || target.closest('#empty-add-lead')) {
+          openModal('add-lead-modal');
+          return;
+        }
+        if (target.closest('#export-csv-btn')) {
+          exportCSV();
+          return;
+        }
+        if (target.closest('#print-quote-btn')) {
+          window.print();
+          return;
+        }
+        if (target.closest('#confirm-reset-btn')) {
+          localStorage.removeItem(STORAGE_KEY);
+          state = buildDefaultState();
+          ui.stageFilter = 'All';
+          ui.specialFilter = null;
+          ui.search = '';
+          ui.selectedLeadId = null;
+          const si = document.getElementById('search-input');
+          if (si) si.value = '';
+          closeModal('reset-modal');
+          renderAll();
+          showToast('Demo data restored ($18.50/unit)');
+          return;
+        }
+
+        if (target.closest('#empty-clear-filters') || target.closest('#clear-special-filter-btn')) {
+          ui.specialFilter = null;
+          ui.stageFilter = 'All';
+          ui.search = '';
+          const si = document.getElementById('search-input');
+          if (si) si.value = '';
+          renderAll();
+          return;
+        }
+
+        // KPI Card click filters
+        const kpiCard = target.closest('[data-kpi-filter]');
+        if (kpiCard) {
+          const filter = kpiCard.dataset.kpiFilter;
+          ui.view = 'today';
+          if (filter === 'Saved' || filter === 'Follow-Up Due') {
+            if (ui.stageFilter === filter && !ui.specialFilter) {
+              ui.stageFilter = 'All';
+            } else {
+              ui.specialFilter = null;
+              ui.stageFilter = filter;
+            }
+          } else {
+            ui.specialFilter = ui.specialFilter === filter ? null : filter;
+            ui.stageFilter = 'All';
+          }
+          renderAll();
+          return;
+        }
+
+        // Stage filter pills
+        const sfBtn = target.closest('[data-stage-filter]');
+        if (sfBtn) {
+          ui.specialFilter = null;
+          ui.stageFilter = sfBtn.dataset.stageFilter;
+          renderAll();
+          return;
+        }
+
+        // Advance stage from Pipeline board
+        const advBtn = target.closest('[data-advance-lead]');
+        if (advBtn) {
+          const id = advBtn.dataset.advanceLead;
+          const to = advBtn.dataset.advanceTo;
+          const m = getLeadMeta(id);
+          const prev = m.stage || 'At Risk';
+          if (prev !== to) {
+            m.stage = to;
+            logActivity(id, `Stage updated: ${prev} → ${to}`);
+            renderAll();
+            showToast(`Moved to ${to}`);
+          }
+          return;
+        }
+
+        // Open lead from Pipeline/Calendar (smooth scroll straight to workspace on mobile)
+        const openBoardBtn = target.closest('[data-open-from-board]');
+        if (openBoardBtn) {
+          ui.selectedLeadId = openBoardBtn.dataset.openFromBoard;
+          ui.view = 'today';
+          renderAll();
+          if (window.innerWidth < 1024) {
+            requestAnimationFrame(() => {
+              document.getElementById('copilot-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          }
+          return;
+        }
+
+        // Lead row click (smooth scroll straight to workspace on mobile)
+        if (!target.closest('[data-stop-select]')) {
+          const row = target.closest('[data-select-lead]');
+          if (row) {
+            ui.selectedLeadId = row.dataset.selectLead;
+            renderAll();
+            if (window.innerWidth < 1024) {
+              requestAnimationFrame(() => {
+                document.getElementById('copilot-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+            }
+            return;
+          }
+        }
+
+        // 1-Click Call Outcome Logger
+        const outcomeBtn = target.closest('[data-log-outcome]');
+        if (outcomeBtn) {
+          const id = outcomeBtn.dataset.outcomeLead;
+          const outcome = outcomeBtn.dataset.logOutcome;
+          const m = getLeadMeta(id);
+          m.callAttempts = (Number(m.callAttempts) || 0) + 1;
+          let extraMsg = '';
+          if (outcome === 'No Answer') {
+            const nextDate = addDaysYMD(2);
+            m.followUpDate = nextDate;
+            extraMsg = ` · Follow-up set to ${nextDate}`;
+          } else if (outcome === 'Connected' && (m.stage === 'At Risk' || !m.stage)) {
+            m.stage = 'Contacted';
+            extraMsg = ' · Stage → Contacted';
+          } else if (outcome === 'Quote Sent') {
+            m.stage = 'Quote Sent';
+            extraMsg = ' · Stage → Quote Sent';
+          }
+          logActivity(id, `Call logged: ${outcome} (Attempt #${m.callAttempts})${extraMsg}`);
+          renderAll();
+          showToast(outcome === 'No Answer' ? 'Logged No Answer — follow-up set +2 days' : `Logged: ${outcome}`);
+          return;
+        }
+
+        // Channel tab
+        const chBtn = target.closest('[data-channel]');
+        if (chBtn) {
+          ui.channel = chBtn.dataset.channel;
+          renderCoPilot(getAllLeads().find((l) => l.id === ui.selectedLeadId));
+          refreshIcons();
+          return;
+        }
+
+        // Tone switcher
+        const toneBtn = target.closest('[data-tone]');
+        if (toneBtn) {
+          ui.tone = toneBtn.dataset.tone;
+          renderCoPilot(getAllLeads().find((l) => l.id === ui.selectedLeadId));
+          refreshIcons();
+          return;
+        }
+
+        // Copy active script
+        const copyBtn = target.closest('#copy-script-btn');
+        if (copyBtn) {
+          const lead = getAllLeads().find((l) => l.id === ui.selectedLeadId);
+          if (!lead) return;
+          const script = generateScript(lead, ui.channel, ui.tone);
+          const payload = ui.channel === 'email'
+            ? `Subject: ${script.subject}\n\n${script.body}`
+            : script.body;
+          copyText(payload, copyBtn, 'Copied!');
+          return;
+        }
+
+        // Copy Treasurer Note
+        const treasBtn = target.closest('#copy-treasurer-btn');
+        if (treasBtn) {
+          const lead = getAllLeads().find((l) => l.id === treasBtn.dataset.treasurerLead);
+          if (!lead) return;
+          copyText(generateTreasurerNote(lead), treasBtn, 'Copied Note!');
+          logActivity(lead.id, 'Copied formal treasurer budget note');
+          const listEl = document.getElementById('activity-timeline-list');
+          if (listEl) listEl.innerHTML = renderActivityItemsHTML(getLeadMeta(lead.id).activity);
+          return;
+        }
+
+        // Open Quote PDF modal
+        const quoteBtn = target.closest('#open-quote-pdf-btn');
+        if (quoteBtn) {
+          const lead = getAllLeads().find((l) => l.id === quoteBtn.dataset.quoteLead);
+          if (!lead) return;
+          renderQuoteModal(lead);
+          logActivity(lead.id, `Generated formal quote PDF (${formatUSDExact(lead.value)})`);
+          const listEl = document.getElementById('activity-timeline-list');
+          if (listEl) listEl.innerHTML = renderActivityItemsHTML(getLeadMeta(lead.id).activity);
+          openModal('quote-modal');
+          return;
+        }
+
+        // Download .ics invite inside Co-Pilot
+        const icsBtn = target.closest('#download-ics-btn');
+        if (icsBtn) {
+          const id = icsBtn.dataset.icsLead;
+          const lead = getAllLeads().find((l) => l.id === id);
+          if (!lead) return;
+          const dateVal = lead.followUpDate || addDaysYMD(2);
+          if (!lead.followUpDate) {
+            getLeadMeta(id).followUpDate = dateVal;
+            logActivity(id, `Follow-up scheduled for ${dateVal}`);
+            const inp = document.getElementById('followup-date-input');
+            if (inp) inp.value = dateVal;
+            renderKPIs(getAllLeads());
+          }
+          downloadICS({
+            title: `Follow up: ${lead.name} (${lead.university})`,
+            description: `Campus Order Clock follow-up.\nEvent Date: ${lead.eventDate}\nProduction Cutoff (-10d): ${lead.cutoffYMD}\nStandard Total: ${formatUSDExact(lead.value)} (${lead.qty} units)\nRush Savings: ${formatUSDExact(lead.rushSavings)}\nNotes: ${lead.notes || 'None'}`,
+            dateYMD: dateVal,
+            hour: 10,
+            durationMins: 30,
+            filename: `${lead.id}-followup-${dateVal}.ics`,
+          });
+          return;
+        }
+
+        // Download .ics invite from Calendar tab
+        const calIcs = target.closest('[data-cal-ics-date]');
+        if (calIcs) {
+          downloadICS({
+            title: calIcs.dataset.calIcsTitle,
+            description: calIcs.dataset.calIcsDesc,
+            dateYMD: calIcs.dataset.calIcsDate,
+            hour: 9,
+            durationMins: 30,
+            filename: calIcs.dataset.calIcsFile || 'campus-order-milestone.ics',
+          });
+          return;
+        }
+
+        // Delete custom lead
+        const delBtn = target.closest('[data-delete-lead]');
+        if (delBtn) {
+          const id = delBtn.dataset.deleteLead;
+          state.customLeads = state.customLeads.filter((l) => l.id !== id);
+          delete state.meta[id];
+          if (ui.selectedLeadId === id) ui.selectedLeadId = null;
+          saveState();
+          closeModal('mobile-copilot-modal');
+          renderAll();
+          showToast('Custom lead removed', 'info');
+          return;
+        }
+      });
+
+      // Stage dropdowns, checklists, sort, follow-up date, unit price
+      document.addEventListener('change', (e) => {
+        const el = e.target;
+
+        if (el.dataset.leadStage) {
+          const id = el.dataset.leadStage;
+          const m = getLeadMeta(id);
+          const prev = m.stage || 'At Risk';
+          if (prev !== el.value) {
+            m.stage = el.value;
+            logActivity(id, `Stage updated: ${prev} → ${el.value}`);
+            renderAll();
+            showToast(`Stage updated to ${el.value}`);
+          }
+          return;
+        }
+
+        if (el.dataset.checklistLead && el.dataset.checklistKey) {
+          const id = el.dataset.checklistLead;
+          const key = el.dataset.checklistKey;
+          const m = getLeadMeta(id);
+          m.checklist[key] = el.checked;
+          const def = CHECKLIST_ITEMS.find((it) => it.key === key);
+          logActivity(id, `${el.checked ? 'Checked' : 'Unchecked'}: ${def ? def.label : key}`);
+          // Update checklist styling & timeline & queue row smoothly
+          const labelSpan = el.nextElementSibling;
+          if (labelSpan) {
+            labelSpan.classList.toggle('line-through', el.checked);
+            labelSpan.classList.toggle('text-inkSubtle', el.checked);
+            labelSpan.classList.toggle('text-ink', !el.checked);
+          }
+          const cnt = CHECKLIST_ITEMS.filter((it) => m.checklist[it.key]).length;
+          const cntEl = document.getElementById('checklist-count-label');
+          if (cntEl) {
+            cntEl.textContent = `${cnt}/3 ready`;
+            cntEl.className = `font-mono text-[11.5px] font-medium ${cnt === 3 ? 'text-emerald-700' : 'text-inkSubtle'} tabular-nums`;
+          }
+          const tlEl = document.getElementById('activity-timeline-list');
+          if (tlEl) tlEl.innerHTML = renderActivityItemsHTML(m.activity);
+          renderLeadList(getFilteredLeads(getAllLeads()));
+          refreshIcons();
+          return;
+        }
+
+        if (el.id === 'sort-select') {
+          ui.sort = el.value;
+          renderAll();
+          return;
+        }
+
+        if (el.dataset.leadFollowup) {
+          const id = el.dataset.leadFollowup;
+          const ymd = ensureYMD(el.value);
+          getLeadMeta(id).followUpDate = ymd;
+          logActivity(id, ymd ? `Follow-up set for ${ymd}` : 'Follow-up date cleared');
+          renderKPIs(getAllLeads());
+          renderFilterAndProgressBar(getAllLeads());
+          renderLeadList(getFilteredLeads(getAllLeads()));
+          const tlEl = document.getElementById('activity-timeline-list');
+          if (tlEl) tlEl.innerHTML = renderActivityItemsHTML(getLeadMeta(id).activity);
+          refreshIcons();
+          showToast(ymd ? `Follow-up set for ${ymd}` : 'Follow-up date cleared');
+          return;
+        }
+
+        if (el.id === 'unit-price-input') {
+          const val = Number(el.value);
+          state.unitPrice = val >= 1 && val <= 500 ? Math.round(val * 100) / 100 : DEFAULT_UNIT_PRICE;
+          saveState();
+          renderAll();
+          return;
+        }
+      });
+
+      // Log note updates cleanly to activity timeline when rep finishes editing (blur)
+      document.addEventListener('blur', (e) => {
+        const el = e.target;
+        if (el && el.dataset && el.dataset.leadNotes) {
+          const id = el.dataset.leadNotes;
+          const current = el.value.trim();
+          const prev = (lastSavedNoteSnapshot[id] || '').trim();
+          if (current !== prev) {
+            lastSavedNoteSnapshot[id] = el.value;
+            const snippet = current.length > 60 ? current.slice(0, 57) + '...' : current;
+            logActivity(id, current ? `Note saved: ${snippet}` : 'Call notes cleared');
+            const tlEl = document.getElementById('activity-timeline-list');
+            if (tlEl) tlEl.innerHTML = renderActivityItemsHTML(getLeadMeta(id).activity);
+          }
+        }
+      }, true);
+
+      // Live typing inputs
+      let noteSavedTimer = null;
+      document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (el.id === 'search-input') {
+          ui.search = el.value;
+          const filtered = getFilteredLeads(getAllLeads());
+          if (ui.view === 'today') {
+            renderLeadList(filtered);
+            refreshIcons();
+          } else if (ui.view === 'pipeline') {
+            renderPipelineBoard(filtered);
+            refreshIcons();
+          }
+          return;
+        }
+        if (el.id === 'unit-price-input') {
+          const val = Number(el.value);
+          if (val >= 1 && val <= 500) {
+            state.unitPrice = Math.round(val * 100) / 100;
+            saveState();
+            const all = getAllLeads();
+            renderKPIs(all);
+            renderFilterAndProgressBar(all);
+            if (ui.view === 'today') {
+              renderLeadList(getFilteredLeads(all));
+              const lead = all.find((l) => l.id === ui.selectedLeadId);
+              if (lead && document.activeElement !== document.getElementById('lead-notes-input')) {
+                renderCoPilot(lead);
+              }
+              refreshIcons();
+            }
+          }
+          return;
+        }
+        if (el.dataset.leadNotes) {
+          const id = el.dataset.leadNotes;
+          getLeadMeta(id).notes = el.value;
+          saveState();
+          const ind = document.getElementById('note-saved-indicator');
+          if (ind) {
+            ind.textContent = 'Saving...';
+            clearTimeout(noteSavedTimer);
+            noteSavedTimer = setTimeout(() => { ind.textContent = 'Saved locally'; }, 350);
+          }
+          return;
+        }
+        if (el.dataset.leadContact && el.dataset.leadId) {
+          const id = el.dataset.leadId;
+          const field = el.dataset.leadContact;
+          getLeadMeta(id)[field] = el.value;
+          saveState();
+          // Live-update WhatsApp href & tel link when phone changes without losing input focus
+          if (field === 'phone' || field === 'contactName') {
+            const lead = getAllLeads().find((l) => l.id === id);
+            if (lead) {
+              const waBtn = document.getElementById('copilot-wa-btn');
+              if (waBtn) waBtn.href = getWhatsAppHref(lead);
+              const telLink = document.getElementById('dm-tel-link');
+              if (telLink && lead.phone) telLink.href = `tel:${lead.phone.replace(/[^\d+]/g, '')}`;
+            }
+          }
+          return;
+        }
+        if (el.dataset.leadEmail) {
+          const id = el.dataset.leadEmail;
+          getLeadMeta(id).email = el.value.trim();
+          saveState();
+          document.querySelectorAll(`[data-lead-email="${CSS.escape(id)}"]`).forEach((other) => {
+            if (other !== el) other.value = el.value;
+          });
+          const lead = getAllLeads().find((l) => l.id === id);
+          if (lead) {
+            const script = generateScript(lead, ui.channel, ui.tone);
+            const mailtoLink = document.getElementById('copilot-mailto-btn');
+            if (mailtoLink) {
+              mailtoLink.href = `mailto:${encodeURIComponent(lead.email || '')}?subject=${encodeURIComponent(script.subject)}&body=${encodeURIComponent(script.body)}`;
+            }
+          }
+          return;
+        }
+        if (el.id === 'rep-name-modal-input') {
+          state.repName = el.value.trim() || 'Jannatur';
+          saveState();
+          const repLabel = document.getElementById('rep-footer-label');
+          if (repLabel) repLabel.textContent = `Rep: ${state.repName}`;
+          const lead = getAllLeads().find((l) => l.id === ui.selectedLeadId);
+          if (lead && ui.view === 'today') {
+            renderCoPilot(lead);
+            refreshIcons();
+          }
+          return;
+        }
+        if (el.id === 'f-date' || el.id === 'f-qty') {
+          updateAddLeadPreview();
+        }
+      });
+
+      // Drag-and-Drop handlers for Kanban Pipeline Board
+      let draggedLeadId = null;
+      document.addEventListener('dragstart', (e) => {
+        const card = e.target.closest?.('[data-kanban-card]');
+        if (!card) return;
+        draggedLeadId = card.dataset.kanbanCard;
+        card.classList.add('opacity-50');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', draggedLeadId);
+        }
+      });
+      document.addEventListener('dragend', (e) => {
+        const card = e.target.closest?.('[data-kanban-card]');
+        if (card) card.classList.remove('opacity-50');
+        document.querySelectorAll('.kanban-col').forEach((c) => c.classList.remove('ring-2', 'ring-accent/40', 'bg-accent-soft/30'));
+        draggedLeadId = null;
+      });
+      document.addEventListener('dragover', (e) => {
+        const col = e.target.closest?.('[data-kanban-column]');
+        if (!col || !draggedLeadId) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+        document.querySelectorAll('.kanban-col').forEach((c) => c.classList.remove('ring-2', 'ring-accent/40', 'bg-accent-soft/30'));
+        col.classList.add('ring-2', 'ring-accent/40', 'bg-accent-soft/30');
+      });
+      document.addEventListener('dragleave', (e) => {
+        const col = e.target.closest?.('[data-kanban-column]');
+        if (col && !col.contains(e.relatedTarget)) {
+          col.classList.remove('ring-2', 'ring-accent/40', 'bg-accent-soft/30');
+        }
+      });
+      document.addEventListener('drop', (e) => {
+        const col = e.target.closest?.('[data-kanban-column]');
+        if (!col) return;
+        e.preventDefault();
+        const leadId = draggedLeadId || e.dataTransfer?.getData('text/plain');
+        col.classList.remove('ring-2', 'ring-accent/40', 'bg-accent-soft/30');
+        draggedLeadId = null;
+        if (!leadId) return;
+        const newStage = col.dataset.kanbanColumn;
+        const m = getLeadMeta(leadId);
+        const prev = m.stage || 'At Risk';
+        if (prev !== newStage && STAGES.includes(newStage)) {
+          m.stage = newStage;
+          logActivity(leadId, `Stage updated: ${prev} → ${newStage} (dragged)`);
+          renderAll();
+          showToast(`Moved to ${newStage}`);
+        }
+      });
+
+      // Add Custom Lead submit
+      document.getElementById('add-lead-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const name = String(fd.get('name') || '').trim();
+        const university = String(fd.get('university') || '').trim();
+        const eventDate = ensureYMD(fd.get('eventDate'));
+        const qty = Math.max(10, Math.round(Number(fd.get('qty') || 100)));
+        const stageRaw = String(fd.get('stage') || 'At Risk');
+        const stage = STAGES.includes(stageRaw) ? stageRaw : 'At Risk';
+        const confidence = String(fd.get('confidence') || 'Estimated');
+        const angle = String(fd.get('angle') || '').trim() || 'event shirts and crew apparel';
+        const contactName = String(fd.get('contactName') || '').trim();
+        const contactRole = String(fd.get('contactRole') || '').trim();
+        const email = String(fd.get('email') || '').trim();
+        const phone = String(fd.get('phone') || '').trim();
+        const sourceUrlRaw = String(fd.get('sourceUrl') || '').trim();
+        const sourceUrl = isSafeUrl(sourceUrlRaw) ? sourceUrlRaw : '';
+        const fact = String(fd.get('fact') || '').trim() || 'Custom campus lead added manually. Confirm contact and final sizing.';
+
+        if (!name || !university || !eventDate) return;
+
+        const id = 'custom-' + Date.now();
+        state.customLeads.push({
+          id, name, university, eventDate, qty, confidence, fact, angle, sourceUrl,
+          contactName, contactRole, email, phone, isCustom: true,
+        });
+        state.meta[id] = {
+          stage,
+          followUpDate: addDaysYMD(2),
+          notes: '',
+          contactName,
+          contactRole,
+          email,
+          phone,
+          callAttempts: 0,
+          checklist: { verifiedDate: false, decisionMaker: Boolean(contactName), sponsorTier: false },
+          activity: [{ ts: Date.now(), text: `Lead created manually (${stage})` }],
+        };
+        saveState();
+
+        ui.selectedLeadId = id;
+        ui.view = 'today';
+        ui.specialFilter = null;
+        ui.stageFilter = 'All';
+        e.target.reset();
+        closeModal('add-lead-modal');
+        renderAll();
+        showToast(`${name} added to ${stage}`);
+        if (window.innerWidth < 1024) {
+          requestAnimationFrame(() => {
+            document.getElementById('copilot-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      });
+
+      // Power-User Keyboard Shortcuts: J (next), K (previous), C (copy script), Arrows, /, N, Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['how-modal', 'add-lead-modal', 'reset-modal', 'mobile-copilot-modal', 'quote-modal'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && !el.classList.contains('hidden')) closeModal(id);
+          });
+          return;
+        }
+
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+        if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
+
+        const k = e.key.toLowerCase();
+        if (e.key === '/') {
+          e.preventDefault();
+          document.getElementById('search-input')?.focus();
+          return;
+        }
+        if (k === 'n') {
+          e.preventDefault();
+          openModal('add-lead-modal');
+          return;
+        }
+        if (k === 'c' && ui.view === 'today') {
+          const btn = document.getElementById('copy-script-btn');
+          if (btn) btn.click();
+          return;
+        }
+        if (e.key === 'Enter' || e.key === ' ') {
+          const focusedRow = document.activeElement?.closest?.('[data-select-lead]');
+          if (focusedRow) {
+            e.preventDefault();
+            ui.selectedLeadId = focusedRow.dataset.selectLead;
+            renderAll();
+            if (window.innerWidth < 1024) {
+              requestAnimationFrame(() => {
+                document.getElementById('copilot-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+            }
+            return;
+          }
+        }
+        if ((k === 'j' || k === 'k' || e.key === 'ArrowDown' || e.key === 'ArrowUp') && ui.view === 'today') {
+          const filtered = getFilteredLeads(getAllLeads());
+          if (filtered.length === 0) return;
+          e.preventDefault();
+          const idx = filtered.findIndex((l) => l.id === ui.selectedLeadId);
+          const forward = k === 'j' || e.key === 'ArrowDown';
+          const next = forward
+            ? (idx + 1) % filtered.length
+            : (idx - 1 + filtered.length) % filtered.length;
+          ui.selectedLeadId = filtered[next].id;
+          renderAll();
+          document.querySelector(`[data-select-lead="${CSS.escape(ui.selectedLeadId)}"]`)?.scrollIntoView({ block: 'nearest' });
+        }
+      });
+
+      // Responsive re-mount across desktop/mobile breakpoint
+      let lastIsMobile = window.innerWidth < 1024;
+      window.addEventListener('resize', () => {
+        const nowMobile = window.innerWidth < 1024;
+        if (nowMobile !== lastIsMobile) {
+          lastIsMobile = nowMobile;
+          if (!nowMobile) closeModal('mobile-copilot-modal');
+          if (ui.view === 'today') {
+            renderCoPilot(getAllLeads().find((l) => l.id === ui.selectedLeadId) || null);
+            refreshIcons();
+          }
+        }
+      });
+
+      // Initial Boot
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

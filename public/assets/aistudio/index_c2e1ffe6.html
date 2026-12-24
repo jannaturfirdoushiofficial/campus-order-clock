@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Campus Order Clock</title>
+<meta name="claude:search" content="Campus Order Clock is an independent sales demo that ranks US student events by the last safe day to close a shirt order. It has lead scores, short briefs, draft messages, objection practice and a pipeline with estimated revenue, in a blue layout.">
+<style>
+:root{--bg:#f3f7fd;--card:#fff;--ink:#0f2547;--mute:#4a5f80;--blue:#1f62b5;--line:#c7d8f0;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#08172e;--card:#0f2547;--ink:#e8f0fc;--mute:#a9bddb;--blue:#7fb0f0;--line:#294774;--on:#08172e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#08172e;--card:#0f2547;--ink:#e8f0fc;--mute:#a9bddb;--blue:#7fb0f0;--line:#294774;--on:#08172e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px}h1{font-size:2rem;line-height:1.15;margin:0 0 6px}h2{font-size:1.2rem;margin:28px 0 10px}p{margin:6px 0}.m{color:var(--mute);font-size:.9rem}
+nav{display:flex;gap:6px;margin-top:16px}nav button{flex:1}
+button,select,input{font:inherit;color:var(--blue);background:var(--card);border:1px solid var(--blue);border-radius:6px;padding:8px}
+button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
+.row{display:flex;gap:14px}.clock{min-width:66px;text-align:center;color:var(--blue)}.clock b{display:block;font-size:2.4rem;line-height:1}.clock small{font-size:.75rem}
+details summary{cursor:pointer;color:var(--blue);margin-top:8px}pre{white-space:pre-wrap;font:inherit;border-left:3px solid var(--blue);padding-left:10px}a{color:var(--blue)}input{width:90px}textarea,#f input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}a.btn{display:inline-block;border:1px solid var(--blue);border-radius:6px;padding:6px 10px;margin:4px 4px 0 0;text-decoration:none}nav{flex-wrap:wrap}
+</style></head><body><main>
+<h1>Campus Order Clock</h1>
+<p>Which student order could be lost next, and what to say to save it.</p>
+<p class="m">An independent project by Jannatur Firdoushi. Prices and quantities are estimates.</p>
+<details><summary>How a sales rep can use this</summary><p>1. Open Today and pick a call. 2. Read the brief and check the source. 3. Copy and personalise the email. 4. Save a follow-up date and notes. 5. Update the stage, then review Pipeline.</p></details><nav></nav><section id="v"></section>
+<p class="m">Public event information gathered 24 December 2026. Reconfirm before contacting anyone. This app drafts messages but never sends them.</p>
+</main><script>
+const E='https://events.dancemarathon.com/index.cfm?fuseaction=donorDrive.eventList';
+// group, university, date, size pts, merch pts, pilot shirts, fact, angle, link
+const G=[
+['THON','Penn State','2027-02-19',30,30,300,'16,500+ student volunteers. Runs its own online store.','committee and dancer apparel beyond your store','https://www.psu.edu/news/campus-life/story/thon-weekend-2027-be-held-feb-19-21'],
+['BuckeyeThon','Ohio State','2027-02-06',25,30,200,'12-hour marathon with colour teams. Merch use reported, not checked.','colour-team shirts','https://buckeyethon.osu.edu/getinvolved'],
+['Dance Marathon','University of Iowa','2027-02-05',25,30,150,'1,400+ in the press kit. The dancer fee covers a shirt.','dancer and morale captain shirts','https://dancemarathon.uiowa.edu/'],
+['HuskyTHON','UConn','2027-02-27',30,30,200,'4,860 took part in 2026.','milestone reward hoodies or shirts','https://huskython.org/'],
+['Dance Marathon at UF','University of Florida','2027-03-27',25,30,150,'Late March or early April: exact date not announced. 27 March is a planning date. Sells its own shirts.','main event shirts','https://www.mainstreetdailynews.com/news/dance-marathon-raises-316000-uf-health-shands-childrens-hospital'],
+['Little 500','Indiana University','2027-04-23',30,30,100,'25,000+ fans attend. Campus Ink reported as a supplier, not checked.','team pit-crew shirts','https://www.myiu.org/events/little500/index.html'],
+['Spring Carnival','Carnegie Mellon','2027-04-15',30,30,100,'2027 theme is Board Games.','booth and buggy team shirts','https://the-tartan.org/2026/10/27/mini-carnival-2027/'],
+['Crawfest','Tulane','2027-04-17',30,30,100,'Student-run festival recruiting volunteers for short shifts.','volunteer shift shirts','https://www.tulanecrawfest.com/faq'],
+['UGA Miracle','University of Georgia','2027-03-20',15,30,80,'Merch use reported, not checked.','leadership team apparel',E],
+['RebelTHON','University of Mississippi','2027-02-27',15,10,60,'Merch history not found.','event shirts','https://www.rebelthon.com/upcoming-events/2027/2/27/2027-dance-marathon']];
+const O=[
+['We already have a supplier.','Totally fair. Good partners are hard to find, so I’m glad you’re taken care of. What’s the one thing they do so well that you’d never want to lose? And if you could wave a magic wand and improve one thing, what would it be?'],
+['Your price is too high.','I appreciate you being upfront. It’s a real cost, and it should be worth it. I’d just look beyond the price tag: late shirts, poor prints or reorders can cost you time and money too. Is it the upfront amount that’s making you hesitate, or are you not sure it’s worth it?'],
+['We don’t have the budget.','Fair enough. Budget is real, and I’m not here to force a stretch. Stepping back from the numbers, do you still want shirts for this event? What matters most to you about them? We could start with a smaller order and add more later, if that works for you.'],
+['Will it arrive on time?','If I said yes just to get the order, you’d be right not to trust me. Let me check the date for your quantity and design. I’ll tell you the expected arrival, and what options we have if there’s a delay.'],
+['I’ll think about it.','Totally fair, you shouldn’t rush. When people want to think it over, it’s usually the timing, the price, or whether it’ll work for them. Which one is on your mind? (Listen.) I get that. It’s like a small leak in a roof: easy to leave until later, but harder to fix in a rush. With your event coming, waiting could mean fewer choices or extra rush fees. Can we check in on Thursday?']];
+const S=['New','Contacted','Quoted','Ordered','Reorder','Lost'];
+let stage={},price=12,tab=0,notes={},mine=[],near=false;
+try{const d=JSON.parse(localStorage.getItem('coc'))||{};stage=d.s||{};price=d.p||12;notes=d.n||{};mine=d.m||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('coc',JSON.stringify({s:stage,p:price,n:notes,m:mine}))}catch(e){}};
+const day=864e5,today=new Date().setHours(0,0,0,0);
+const fmt=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const mk=(g,i)=>{const by=new Date(g[2]+'T00:00').getTime()-17*day,left=Math.round((by-today)/day);
+return{i,g,by,left,score:left<0?0:(left<=45?40:left<=90?30:20)+g[3]+g[4]}};
+mine.forEach(g=>G.push(g));let L=G.map(mk);
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const cal=(title,t,text)=>`<a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${ymd(t)}/${ymd(t+day*1.1)}&details=${encodeURIComponent(text)}">`;
+const open=()=>L.filter(l=>!['Ordered','Reorder','Lost'].includes(stage[l.i]||'New'));
+const rank=a=>[...a].sort((x,y)=>(x.left<0)-(y.left<0)||(near?x.left-y.left:y.score-x.score)||x.left-y.left);
+const usd=n=>'$'+n.toLocaleString('en-US');
+function card(l){const[n,u,d,,,q,fact,angle,link]=l.g,late=l.left<0,urgent=l.left<=21;
+const ask=late?'I know timing is tight. Is anything still open, or shall we plan your next event?':urgent?'Could we confirm the design this week, so your order has time to arrive?':'Would a free design idea be useful while there’s still time to plan?';
+return `<article><div class="row"><div class="clock"><b>${late?'!':l.left}</b><small>${late?'past order-by':'days left'}</small></div>
+<div><strong>${n}</strong><p class="m">${u}. Order by ${fmt(l.by)}. Score ${l.score}/100. ${usd(q*price)} estimated.</p></div></div>
+<details><summary>Brief and what to say</summary><p><b>What we know:</b> ${fact} <a href="${link}" target="_blank" rel="noopener">Source</a></p>
+<p><b>Why this rank:</b> timing, estimated size and merch history.</p>
+<p><b>Call opener</b></p><pre>Hi, I’m Jannatur. I saw ${n} has an event coming up. Who looks after your apparel?</pre>
+<p><b>First email</b></p><pre>Subject: ${angle[0].toUpperCase()+angle.slice(1)}
+
+Hi ${n} team,
+
+I had an idea for ${angle}. ${ask}
+
+Best,
+Jannatur</pre>
+<button data-copy>Copy email</button>
+<p><b>Follow up:</b> in 2 days, then 5 days later. ${urgent&&!late?'Call, don’t wait for email.':''}</p></details>
+<p>${cal('Order by: '+n,l.by,'Confirm design and order today.')}Add order date</a>${cal('Follow up: '+n,today+2*day,'Check in about the order.')}Follow up in 2 days</a></p>
+<textarea rows="2" data-note="${l.i}" placeholder="Call notes" aria-label="Call notes">${esc(notes[l.i]||'')}</textarea>
+<p><label>Stage <select data-i="${l.i}">${S.map(s=>`<option${s==(stage[l.i]||'New')?' selected':''}>${s}</option>`).join('')}</select></label></p></article>`}
+function render(){
+document.querySelector('nav').innerHTML=['Today','Leads','Practice','Pipeline','Calendar','Add'].map((t,i)=>`<button data-t="${i}" aria-pressed="${i==tab}">${t}</button>`).join('');
+let h='';const sort=`<button data-near aria-pressed="${near}">Nearest deadline first</button>`;
+if(tab==0){const a=rank(open().filter(l=>l.left>=0)).slice(0,3);h='<h2>Your 3 calls today</h2>'+sort+(a.map(card).join('')||'<p>No open leads before their order-by date. Add next season’s events.</p>')}
+if(tab==1)h=`<h2>All ${L.length} leads</h2>`+sort+rank(L).map(card).join('');
+if(tab==2)h='<h2>Say your answer aloud, then compare</h2>'+O.map(o=>`<article><strong>“${o[0]}”</strong><details><summary>Show my reply</summary><p>${o[1]}</p></details></article>`).join('');
+if(tab==3){const sum=a=>usd(a.reduce((t,l)=>t+l.g[5]*price,0)),o=open().filter(l=>l.left>=0);
+h=`<h2>Estimated revenue</h2><p><label>Price per shirt, US$ <input id="p" type="number" min="1" value="${price}"></label></p>
+<article><p>Open pipeline: <b>${sum(o)}</b></p><p>At risk, order-by within 45 days: <b>${sum(o.filter(l=>l.left<=45))}</b></p><p>Won: <b>${sum(L.filter(l=>['Ordered','Reorder'].includes(stage[l.i])))}</b></p></article>`+
+S.map(s=>{const a=L.filter(l=>(stage[l.i]||'New')==s);return a.length?`<article><strong>${s} (${a.length})</strong>${a.map(l=>`<p>${l.g[0]}${s=='Ordered'?`: check in about a reorder after ${fmt(new Date(l.g[2]+'T00:00').getTime()+14*day)}`:''}</p>`).join('')}</article>`:''}).join('')+
+'<p class="m">Change a lead’s stage in Today or Leads. Order-by date is the event minus 3 design days and 14 delivery days.</p>'}
+if(tab==4){let m='';h='<h2>Deadlines and events</h2>'+L.flatMap(l=>[[l.by,'Order by',l],[l.by+17*day,'Event',l]]).filter(x=>x[0]>=today).sort((a,b)=>a[0]-b[0]).map(([t,k,l])=>{const mo=new Date(t).toLocaleDateString('en-US',{month:'long',year:'numeric'}),head=mo!=m?`<h2>${m=mo}</h2>`:'';return head+`<p><b>${fmt(t)}</b> ${k}: ${l.g[0]} ${cal(k+': '+l.g[0],t,l.g[1])}Add</a></p>`}).join('')}
+if(tab==5)h='<h2>Add your own lead</h2><form id="f"><p><input name="n" required placeholder="Group name"></p><p><input name="u" required placeholder="University"></p><p><label>Event date <input name="d" type="date" required></label></p><p><input name="q" type="number" min="1" required placeholder="Shirts (your estimate)"></p><p><input name="l" type="url" pattern="https?://.*" required placeholder="Source link (https://...)"></p><button>Add lead</button></form>';
+document.getElementById('v').innerHTML=h}
+document.addEventListener('input',e=>{const k=e.target.dataset.note;if(k){notes[k]=e.target.value;save()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),v=k=>esc(f.get(k).trim());const g=[v('n'),v('u'),f.get('d'),20,10,+f.get('q'),'Added by me. Not checked.','event shirts',v('l')];mine.push(g);G.push(g);L=G.map(mk);save();tab=1;render()});
+document.addEventListener('click',e=>{const b=e.target;if(b.dataset.near!==undefined){near=!near;render()}if(b.dataset.copy!==undefined){const t=b.previousElementSibling.textContent;navigator.clipboard.writeText(t).then(()=>b.textContent='Copied',()=>b.textContent='Select the text to copy')}});
+document.addEventListener('click',e=>{const t=e.target.dataset.t;if(t){tab=+t;render()}});
+document.addEventListener('change',e=>{if(e.target.dataset.i){stage[e.target.dataset.i]=e.target.value;save();render()}else if(e.target.id=='p'){price=Math.max(1,+e.target.value||12);save();render()}});
+render();
+</script></body></html>
